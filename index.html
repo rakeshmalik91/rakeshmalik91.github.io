@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RawSuite — Rakesh Malik</title>
+<meta name="description" content="Fast, GPU-accelerated RAW photo culling and scene-referred editing apps written in Rust by Rakesh Malik.">
+<style>
+  :root {
+    --bg: #0a0d14;
+    --surface: #121722;
+    --surface-2: #182030;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-2: #60a5fa;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; line-height: 1.6; }
+  a { color: var(--accent-2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 28px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+  .brand { font-weight: 700; font-size: 18px; color: #fff; letter-spacing: -0.01em; }
+  nav { display: flex; gap: 20px; font-size: 14px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: #fff; text-decoration: none; }
+  .hero { padding: 64px 0 40px; text-align: center; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.35); color: var(--accent-2); font-size: 12px; font-weight: 600; margin-bottom: 18px; }
+  h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.1; margin: 0 auto 16px; max-width: 720px; letter-spacing: -0.02em; }
+  .lead { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; padding: 36px 0 64px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px; transition: border-color 0.15s ease, transform 0.15s ease; }
+  .card:hover { border-color: rgba(96, 165, 250, 0.45); transform: translateY(-2px); }
+  .card-head { display: flex; align-items: center; gap: 14px; }
+  .card-head img { width: 48px; height: 48px; border-radius: 11px; }
+  .card-head h2 { margin: 0; font-size: 21px; color: #fff; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; flex: 1; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }
+  .btn { padding: 9px 15px; border-radius: 9px; font-weight: 600; font-size: 13.5px; border: 1px solid var(--border); background: var(--surface-2); color: #fff; display: inline-flex; align-items: center; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); }
+  .btn:hover { filter: brightness(1.08); text-decoration: none; }
+  footer { padding: 32px 0 44px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">RawSuite</div>
+    <nav>
+      <a href="#apps">Apps</a>
+      <a href="https://github.com/rakeshmalik91">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="badge">Alpha Releases · Rust · wgpu · Cross-Platform</div>
+      <h1>GPU-Accelerated Photography Tools.</h1>
+      <p class="lead">Open-source desktop apps for instant RAW culling and scene-referred editing, built in Rust with <code>wgpu</code> and local AI.</p>
+    </div>
+
+    <div class="grid" id="apps">
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/pick-icon.png" alt="RawSuite: Pick">
+          <h2>RawSuite: Pick</h2>
+        </div>
+        <p>Ultra-fast, multi-tab GPU-accelerated RAW &amp; photo culler for 25,000+ files with seek-based embedded preview extraction, AI burst grouping, and safe Recycle-Bin-only trash.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://rakeshmalik91.github.io/rawsuite-pick/">Project Page</a>
+          <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-pick/releases">Alpha Releases</a>
+          <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-pick">GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <img src="assets/develop-icon.png" alt="RawSuite: Develop">
+          <h2>RawSuite: Develop</h2>
+        </div>
+        <p>Non-destructive, scene-referred RAW photo editor with <code>wgpu</code> compute shaders, layers, local ONNX AI denoise/sharpen/masking, AgX/Sigmoid tone mapping, and a headless CLI.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://rakeshmalik91.github.io/rawsuite-develop/">Project Page</a>
+          <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-develop/releases">Alpha Releases</a>
+          <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-develop">GitHub</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <span>MIT License · Rakesh Malik</span>
+    <span><a href="https://github.com/rakeshmalik91">github.com/rakeshmalik91</a></span>
+  </footer>
+</div>
+</body>
+</html>
