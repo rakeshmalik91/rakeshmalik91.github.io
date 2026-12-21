@@ -1,0 +1,28 @@
+{
+  "name": "Rakesh Malik — Blog, Apps & Projects",
+  "short_name": "Rakesh Malik",
+  "description": "Telebirding birding blog, RawSuite photography apps, utilities, and InsectID by Rakesh Malik.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0d14",
+  "theme_color": "#0a0d14",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
