@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Procedural Night Campfire</title>
+    <!-- Tailwind CSS for clean, responsive UI styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Base resets and fullscreen canvas layout */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #040714;
+            font-family: 'Inter', sans-serif;
+            color: #f3f4f6;
+            user-select: none;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* Glassmorphic UI styling */
+        .glass-panel {
+            background: rgba(10, 14, 28, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Custom Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.14);
+            border-radius: 999px;
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fde047, #f97316);
+            box-shadow: 0 0 10px rgba(249, 115, 22, 0.7);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+        }
+        input[type="range"]::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fde047, #f97316);
+            box-shadow: 0 0 10px rgba(249, 115, 22, 0.7);
+            cursor: pointer;
+        }
+
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Smooth transitions for Zen Mode */
+        .ui-fade {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .ui-hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Fullscreen Procedural Canvas -->
+    <canvas id="campfireCanvas"></canvas>
+
+    <!-- Subtle Title & Interaction Hint (Top Left) -->
+    <div id="titleBadge" class="ui-fade fixed top-5 left-5 z-20 pointer-events-none select-none">
+        <h1 class="serif-title text-xl sm:text-2xl tracking-wide text-amber-100/90 drop-shadow-md">
+            Ember &amp; Pines
+        </h1>
+        <p class="text-xs text-amber-200/50 mt-0.5 tracking-wide">
+            Click the fire to stoke &bull; Move to stir the breeze
+        </p>
+    </div>
+
+    <!-- Zen Mode Floating Toggle (Bottom Right) -->
+    <button id="zenToggleBtn"
+            title="Toggle Zen Mode (Hide/Show UI)"
+            class="fixed bottom-5 right-5 z-30 glass-panel px-3.5 py-2 rounded-full text-xs font-medium text-amber-100/80 hover:text-amber-100 hover:bg-white/10 transition flex items-center gap-2">
+        <svg id="zenIconEye" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span id="zenLabel">Zen Mode</span>
+    </button>
+
+    <!-- Collapsible Glassmorphic Control Panel (Top Right) -->
+    <div id="controlWrapper" class="ui-fade fixed top-5 right-5 z-20 w-72 max-w-[calc(100vw-2.5rem)]">
+        <div class="glass-panel rounded-2xl overflow-hidden">
+            <!-- Panel Header -->
+            <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-orange-400 animate-pulse shadow-[0_0_8px_#fb923c]"></span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-100/85">Campfire Controls</span>
+                </div>
+                <button id="collapseBtn" class="p-1.5 rounded-lg hover:bg-white/10 text-amber-100/70 hover:text-white transition" title="Collapse Panel">
+                    <svg id="collapseChevron" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Panel Body -->
+            <div id="panelBody" class="p-4 space-y-4 transition-all duration-300">
+                <!-- Stoke Button -->
+                <button id="stokeBtn"
+                        class="w-full py-2.5 px-4 rounded-xl font-medium text-sm text-amber-50 bg-gradient-to-r from-orange-600/90 to-amber-500/90 hover:from-orange-500 hover:to-amber-400 active:scale-[0.98] transition shadow-lg shadow-orange-950/50 flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.613 3.58 2.64 2.64 0 01-.945-1.067c-.328-.68-.398-1.534-.398-2.654A1 1 0 005.05 6.05 6.981 6.981 0 003 11a7 7 0 1011.95-4.95c-.592-.591-.98-.985-1.348-1.467-.363-.476-.724-1.063-1.207-2.03zM12.12 15.12A3 3 0 017 13s.879.5 2.5.5c0-1 .5-4 1.25-4.5.5 1 .786 1.293 1.371 1.879A2.99 2.99 0 0113 13a2.99 2.99 0 01-.879 2.121z" clip-rule="evenodd"/>
+                    </svg>
+                    Stoke / Add Log
+                </button>
+
+                <!-- Fire Intensity Slider -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-amber-100/75">Fire Intensity</span>
+                        <span id="intensityVal" class="text-amber-300 font-medium">75%</span>
+                    </div>
+                    <input id="intensitySlider" type="range" min="0.15" max="1.45" step="0.01" value="0.85">
+                </div>
+
+                <!-- Wind Slider -->
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs">
+                        <span class="text-amber-100/75">Night Breeze</span>
+                        <span id="windVal" class="text-amber-300 font-medium">Calm</span>
+                    </div>
+                    <input id="windSlider" type="range" min="-1" max="1" step="0.02" value="0.12">
+                </div>
+
+                <!-- Audio Section -->
+                <div class="pt-2 border-t border-white/10 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs text-amber-100/75">Soundscape</span>
+                        <button id="audioToggleBtn"
+                                class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white/10 hover:bg-white/15 text-amber-100 transition flex items-center gap-1.5">
+                            <span id="audioDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                            <span id="audioLabel">Audio Off</span>
+                        </button>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-amber-100/60">Volume</span>
+                            <span id="volumeVal" class="text-amber-200/80">65%</span>
+                        </div>
+                        <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.65">
+                    </div>
+                </div>
+
+                <!-- Fireflies Toggle -->
+                <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+                    <span class="text-xs text-amber-100/75">Forest Fireflies</span>
+                    <button id="firefliesToggleBtn"
+                            class="px-3 py-1 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/30 transition">
+                        On
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (() => {
+        'use strict';
+
+        // =========================================================================
+        // 1. CANVAS SETUP & STATE
+        // =========================================================================
+        const canvas = document.getElementById('campfireCanvas');
+        const ctx = canvas.getContext('2d', { alpha: false });
+
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        // Campfire anchor coordinates (updated on resize)
+        let fireX = width * 0.5;
+        let fireY = height * 0.78;
+        let scaleFactor = 1;
+
+        const SETTINGS_KEY = 'ember-pines-settings-v1';
+        const defaultSettings = {
+            intensity: 0.85,
+            wind: 0.12,
+            volume: 0.65,
+            firefliesEnabled: true,
+            audioEnabled: false,
+            panelCollapsed: false,
+            zenMode: false
+        };
+        function loadSettings() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+                if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return { ...defaultSettings };
+                const boundedNumber = (value, min, max, fallback) =>
+                    Number.isFinite(value) && value >= min && value <= max ? value : fallback;
+                return {
+                    intensity: boundedNumber(saved.intensity, 0.15, 1.45, defaultSettings.intensity),
+                    wind: boundedNumber(saved.wind, -1, 1, defaultSettings.wind),
+                    volume: boundedNumber(saved.volume, 0, 1, defaultSettings.volume),
+                    firefliesEnabled: typeof saved.firefliesEnabled === 'boolean' ? saved.firefliesEnabled : defaultSettings.firefliesEnabled,
+                    audioEnabled: typeof saved.audioEnabled === 'boolean' ? saved.audioEnabled : defaultSettings.audioEnabled,
+                    panelCollapsed: typeof saved.panelCollapsed === 'boolean' ? saved.panelCollapsed : defaultSettings.panelCollapsed,
+                    zenMode: typeof saved.zenMode === 'boolean' ? saved.zenMode : defaultSettings.zenMode
+                };
+            } catch (err) {
+                console.warn('Unable to load campfire settings:', err);
+                return { ...defaultSettings };
+            }
+        }
+        const settings = loadSettings();
+        let isCollapsed = settings.panelCollapsed;
+        let isZen = settings.zenMode;
+        let audioEnabledPreference = settings.audioEnabled;
+        let restoreAudioPending = settings.audioEnabled;
+        let audioPreferenceVersion = 0;
+
+        // Interactive & simulation state
+        const state = {
+            intensity: settings.intensity, // 0.15 (smolder) to 1.45 (roaring)
+            stokeBoost: 0,        // Temporary surge when clicked/stoked
+            wind: settings.wind,  // -1 (left) to 1 (right)
+            mouseBreeze: 0,       // Subtle breeze from pointer movement
+            lastPointerX: null,
+            firefliesEnabled: settings.firefliesEnabled,
+            time: 0,
+            flicker: 1,
+            flickerTarget: 1
+        };
+
+        // Procedural scene collections
+        let stars = [];
+        let shootingStars = [];
+        let hills = [];
+        let treesBack = [];
+        let treesMid = [];
+        let treesFront = [];
+        let stones = [];
+        let logs = [];
+        let coals = [];
+        let fireflies = [];
+
+        // Dynamic particle pools
+        const flames = [];
+        const embers = [];
+        const smokes = [];
+
+        // =========================================================================
+        // 2. SIMPLE SMOOTH NOISE UTILITY (Deterministic & Fast)
+        // =========================================================================
+        function hash2D(x, y) {
+            const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+            return n - Math.floor(n);
+        }
+
+        function smoothNoise(x, y) {
+            const ix = Math.floor(x);
+            const iy = Math.floor(y);
+            const fx = x - ix;
+            const fy = y - iy;
+            const ux = fx * fx * (3 - 2 * fx);
+            const uy = fy * fy * (3 - 2 * fy);
+
+            const a = hash2D(ix, iy);
+            const b = hash2D(ix + 1, iy);
+            const c = hash2D(ix, iy + 1);
+            const d = hash2D(ix + 1, iy + 1);
+
+            return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+        }
+
+        function rand(min, max) {
+            return min + Math.random() * (max - min);
+        }
+
+        // =========================================================================
+        // 3. PROCEDURAL SCENE GENERATION
+        // =========================================================================
+        function generateEnvironment() {
+            fireX = width * 0.5;
+            fireY = height * 0.79;
+            scaleFactor = Math.max(0.65, Math.min(1.25, Math.min(width, height) / 760));
+
+            // 3.1 Stars
+            stars = [];
+            const starCount = Math.floor((width * height) / 5500);
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height * 0.65,
+                    r: rand(0.5, 1.8),
+                    baseAlpha: rand(0.25, 0.9),
+                    phase: Math.random() * Math.PI * 2,
+                    speed: rand(0.8, 2.8),
+                    driftX: rand(-1.6, 1.6),
+                    driftY: rand(-0.45, 0.45),
+                    tint: Math.random() > 0.8 ? '#fde68a' : (Math.random() > 0.7 ? '#bfdbfe' : '#ffffff')
+                });
+            }
+
+            // 3.2 Distant Rolling Hills
+            hills = [];
+            const hillPoints = 24;
+            for (let layer = 0; layer < 2; layer++) {
+                const pts = [];
+                const baseY = height * (0.64 + layer * 0.06);
+                const amp = height * (0.055 - layer * 0.015);
+                for (let i = 0; i <= hillPoints; i++) {
+                    const px = (i / hillPoints) * width;
+                    const py = baseY - Math.sin(i * 0.55 + layer * 2.1) * amp - smoothNoise(i * 0.6, layer * 5) * amp;
+                    pts.push({ x: px, y: py });
+                }
+                hills.push(pts);
+            }
+
+            // 3.3 Procedural Pine Forest (3 depth layers)
+            treesBack = generateTreeLayer(Math.floor(width / 26), 0.66, 0.72, 45, 95, false);
+            treesMid  = generateTreeLayer(Math.floor(width / 42), 0.70, 0.76, 85, 155, true);
+            treesFront = generateTreeLayer(Math.floor(width / 75), 0.74, 0.81, 130, 220, true);
+
+            // 3.4 River Stones Ring around the fire pit
+            stones = [];
+            const stoneCount = 16;
+            const ringRx = 115 * scaleFactor;
+            const ringRy = 34 * scaleFactor;
+            for (let i = 0; i < stoneCount; i++) {
+                const angle = (i / stoneCount) * Math.PI * 2 + rand(-0.08, 0.08);
+                const sx = fireX + Math.cos(angle) * ringRx * rand(0.92, 1.08);
+                const sy = fireY + Math.sin(angle) * ringRy * rand(0.92, 1.08) + 8 * scaleFactor;
+                const rx = rand(16, 26) * scaleFactor;
+                const ry = rand(10, 16) * scaleFactor;
+
+                // Generate organic stone vertices
+                const verts = [];
+                const vCount = 9;
+                for (let v = 0; v < vCount; v++) {
+                    const va = (v / vCount) * Math.PI * 2;
+                    const jitter = rand(0.84, 1.15);
+                    verts.push({
+                        x: Math.cos(va) * rx * jitter,
+                        y: Math.sin(va) * ry * jitter
+                    });
+                }
+
+                stones.push({
+                    x: sx,
+                    y: sy,
+                    angle,
+                    rx,
+                    ry,
+                    verts,
+                    shade: rand(22, 38),
+                    isFront: Math.sin(angle) > 0
+                });
+            }
+            stones.sort((a, b) => a.y - b.y);
+
+            // 3.5 Hot Coal Bed
+            coals = [];
+            for (let i = 0; i < 42; i++) {
+                const a = Math.random() * Math.PI * 2;
+                const dist = Math.sqrt(Math.random());
+                coals.push({
+                    x: fireX + Math.cos(a) * dist * 68 * scaleFactor,
+                    y: fireY + Math.sin(a) * dist * 18 * scaleFactor + 6 * scaleFactor,
+                    r: rand(3.5, 9) * scaleFactor,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: rand(1.5, 4.2)
+                });
+            }
+
+            // 3.6 Crossed Charred Wooden Logs
+            logs = [
+                { dx: -44, dy: 8,  len: 105, thick: 17, rot: -0.34 },
+                { dx: 42,  dy: 10, len: 102, thick: 16, rot: 0.31 },
+                { dx: -18, dy: 16, len: 92,  thick: 15, rot: 0.14 },
+                { dx: 18,  dy: 14, len: 96,  thick: 16, rot: -0.18 },
+                { dx: 0,   dy: 2,  len: 84,  thick: 14, rot: -0.62 }
+            ].map(l => {
+                // Pre-generate glowing ember cracks along each log
+                const cracks = [];
+                const cCount = 5;
+                for (let i = 0; i < cCount; i++) {
+                    cracks.push({
+                        t: rand(-0.38, 0.38),
+                        yOff: rand(-0.3, 0.3),
+                        len: rand(0.08, 0.22),
+                        phase: Math.random() * Math.PI * 2
+                    });
+                }
+                return { ...l, cracks };
+            });
+
+            // 3.7 Bioluminescent Fireflies
+            fireflies = [];
+            const ffCount = Math.min(28, Math.floor(width / 45));
+            for (let i = 0; i < ffCount; i++) {
+                fireflies.push({
+                    x: Math.random() * width,
+                    y: rand(height * 0.42, height * 0.80),
+                    vx: rand(-12, 12),
+                    vy: rand(-8, 8),
+                    phase: Math.random() * Math.PI * 2,
+                    pulseSpeed: rand(1.2, 3.0),
+                    size: rand(1.6, 3.2)
+                });
+            }
+        }
+
+        function generateTreeLayer(count, minYFrac, maxYFrac, minH, maxH, leaveClearing) {
+            const arr = [];
+            for (let i = 0; i < count; i++) {
+                const x = (i / Math.max(1, count - 1)) * width + rand(-25, 25);
+                // Keep a natural clearing around the campfire center for mid/front trees
+                if (leaveClearing && Math.abs(x - width * 0.5) < width * 0.20) {
+                    continue;
+                }
+                const h = rand(minH, maxH) * scaleFactor;
+                const w = h * rand(0.32, 0.44);
+                const baseY = height * rand(minYFrac, maxYFrac);
+                arr.push({
+                    x,
+                    baseY,
+                    h,
+                    w,
+                    tiers: Math.floor(rand(4, 7)),
+                    swayPhase: Math.random() * Math.PI * 2,
+                    swaySpeed: rand(0.7, 1.4)
+                });
+            }
+            return arr;
+        }
+
+        // =========================================================================
+        // 4. PARTICLE SPAWNERS (FLAMES, EMBERS, SMOKE)
+        // =========================================================================
+        function spawnFlame(effectiveIntensity) {
+            const spread = (24 + effectiveIntensity * 20) * scaleFactor;
+            const offset = (Math.random() - 0.5) * 2 * spread * Math.pow(Math.random(), 0.5);
+            const distNorm = Math.abs(offset) / (spread + 1);
+
+            const isCore = distNorm < 0.38 && Math.random() < 0.45;
+            const life = rand(0.45, 0.95) * (0.75 + effectiveIntensity * 0.35);
+
+            flames.push({
+                x: fireX + offset,
+                y: fireY + rand(-6, 8) * scaleFactor,
+                vx: rand(-14, 14) * scaleFactor,
+                vy: -rand(85, 165) * (0.65 + effectiveIntensity * 0.55) * scaleFactor,
+                radius: rand(16, 34) * (0.7 + effectiveIntensity * 0.4) * scaleFactor * (1 - distNorm * 0.35),
+                age: 0,
+                life,
+                isCore,
+                seed: Math.random() * 100
+            });
+        }
+
+        function spawnEmber(effectiveIntensity, burst = false) {
+            const spread = (32 + effectiveIntensity * 18) * scaleFactor;
+            const speedMult = burst ? rand(1.4, 2.4) : 1;
+            embers.push({
+                x: fireX + rand(-spread, spread),
+                y: fireY + rand(-18, 6) * scaleFactor,
+                vx: rand(-35, 35) * scaleFactor * speedMult,
+                vy: -rand(65, 175) * (0.6 + effectiveIntensity * 0.5) * scaleFactor * speedMult,
+                size: rand(1.2, 3.2) * scaleFactor,
+                age: 0,
+                life: rand(1.2, 3.2),
+                seed: Math.random() * 200
+            });
+        }
+
+        function spawnSmoke(effectiveIntensity) {
+            smokes.push({
+                x: fireX + rand(-22, 22) * scaleFactor,
+                y: fireY - (45 + effectiveIntensity * 55) * scaleFactor,
+                vx: rand(-10, 10) * scaleFactor,
+                vy: -rand(32, 62) * scaleFactor,
+                radius: rand(18, 32) * scaleFactor,
+                maxRadius: rand(75, 130) * scaleFactor,
+                age: 0,
+                life: rand(2.6, 4.8),
+                alpha: rand(0.05, 0.11) * Math.min(1.2, 0.4 + effectiveIntensity * 0.6),
+                seed: Math.random() * 100
+            });
+        }
+
+        function stokeFire() {
+            state.stokeBoost = Math.min(1.1, state.stokeBoost + 0.65);
+            const burstCount = 26;
+            for (let i = 0; i < burstCount; i++) {
+                spawnEmber(state.intensity + state.stokeBoost, true);
+            }
+            for (let i = 0; i < 12; i++) {
+                spawnFlame(state.intensity + state.stokeBoost);
+            }
+            if (audioEngine.isRunning) {
+                audioEngine.triggerStokeCrackles();
+            }
+        }
+
+        // =========================================================================
+        // 5. PROCEDURAL WEB AUDIO ENGINE (100% SYNTHESIZED)
+        // =========================================================================
+        const audioEngine = {
+            ctx: null,
+            isRunning: false,
+            masterGain: null,
+            fireGain: null,
+            fireFilter: null,
+            windGain: null,
+            windFilter: null,
+            noiseBuffer: null,
+            crackleTimer: 0,
+            cricketTimer: 1.5,
+            volume: 0.65,
+
+            init() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+
+                    this.masterGain = this.ctx.createGain();
+                    this.masterGain.gain.value = 0;
+                    this.masterGain.connect(this.ctx.destination);
+
+                    // Create a 3-second brown/pink-ish noise buffer
+                    const sampleRate = this.ctx.sampleRate;
+                    const length = sampleRate * 3;
+                    this.noiseBuffer = this.ctx.createBuffer(1, length, sampleRate);
+                    const data = this.noiseBuffer.getChannelData(0);
+                    let lastOut = 0;
+                    for (let i = 0; i < length; i++) {
+                        const white = Math.random() * 2 - 1;
+                        data[i] = (lastOut + 0.04 * white) / 1.04;
+                        lastOut = data[i];
+                        data[i] *= 3.2; // normalize
+                    }
+
+                    // 1. Warm Low-Frequency Fire Roar
+                    const fireSrc = this.ctx.createBufferSource();
+                    fireSrc.buffer = this.noiseBuffer;
+                    fireSrc.loop = true;
+
+                    this.fireFilter = this.ctx.createBiquadFilter();
+                    this.fireFilter.type = 'lowpass';
+                    this.fireFilter.frequency.value = 210;
+                    this.fireFilter.Q.value = 0.8;
+
+                    this.fireGain = this.ctx.createGain();
+                    this.fireGain.gain.value = 0.45;
+
+                    fireSrc.connect(this.fireFilter);
+                    this.fireFilter.connect(this.fireGain);
+                    this.fireGain.connect(this.masterGain);
+                    fireSrc.start();
+
+                    // 2. Gentle Night Wind
+                    const windSrc = this.ctx.createBufferSource();
+                    windSrc.buffer = this.noiseBuffer;
+                    windSrc.loop = true;
+
+                    this.windFilter = this.ctx.createBiquadFilter();
+                    this.windFilter.type = 'bandpass';
+                    this.windFilter.frequency.value = 380;
+                    this.windFilter.Q.value = 2.2;
+
+                    this.windGain = this.ctx.createGain();
+                    this.windGain.gain.value = 0.08;
+
+                    windSrc.connect(this.windFilter);
+                    this.windFilter.connect(this.windGain);
+                    this.windGain.connect(this.masterGain);
+                    windSrc.start();
+
+                } catch (err) {
+                    console.warn('Web Audio API unavailable:', err);
+                }
+            },
+
+            async setEnabled(enabled) {
+                if (enabled && !this.ctx) {
+                    this.init();
+                }
+                if (!this.ctx) return false;
+
+                if (enabled) {
+                    try {
+                        await this.ctx.resume();
+                    } catch (err) {
+                        console.warn('Unable to start Campfire audio:', err);
+                        return false;
+                    }
+                    if (this.ctx.state !== 'running') return false;
+                }
+
+                this.isRunning = enabled;
+                const now = this.ctx.currentTime;
+                this.masterGain.gain.cancelScheduledValues(now);
+                this.masterGain.gain.setTargetAtTime(enabled ? this.volume : 0, now, 0.18);
+                return this.isRunning;
+            },
+
+            setVolume(val) {
+                this.volume = val;
+                if (this.ctx && this.isRunning) {
+                    this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.08);
+                }
+            },
+
+            // Synthesize a sharp wood crackle or pop
+            triggerCrackle(loudness = 1) {
+                if (!this.ctx || !this.isRunning) return;
+                const now = this.ctx.currentTime;
+
+                const dur = rand(0.012, 0.045);
+                const buf = this.ctx.createBuffer(1, Math.floor(this.ctx.sampleRate * dur), this.ctx.sampleRate);
+                const ch = buf.getChannelData(0);
+                for (let i = 0; i < ch.length; i++) {
+                    const env = Math.pow(1 - i / ch.length, 2.2);
+                    ch[i] = (Math.random() * 2 - 1) * env;
+                }
+
+                const src = this.ctx.createBufferSource();
+                src.buffer = buf;
+
+                const filter = this.ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = rand(1200, 4800);
+                filter.Q.value = rand(1.2, 4.5);
+
+                const gain = this.ctx.createGain();
+                gain.gain.value = rand(0.08, 0.26) * loudness;
+
+                src.connect(filter);
+                filter.connect(gain);
+                gain.connect(this.masterGain);
+                src.start(now);
+            },
+
+            triggerStokeCrackles() {
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => this.triggerCrackle(1.4), i * rand(35, 95));
+                }
+            },
+
+            // Synthesize distant night cricket chirps
+            triggerCricket() {
+                if (!this.ctx || !this.isRunning) return;
+                const now = this.ctx.currentTime;
+                const pulses = Math.floor(rand(3, 5));
+                const baseFreq = rand(4100, 4450);
+
+                for (let i = 0; i < pulses; i++) {
+                    const start = now + i * 0.055;
+                    const osc = this.ctx.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.value = baseFreq;
+
+                    const gain = this.ctx.createGain();
+                    gain.gain.setValueAtTime(0.0001, start);
+                    gain.gain.linearRampToValueAtTime(0.012, start + 0.012);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.042);
+
+                    osc.connect(gain);
+                    gain.connect(this.masterGain);
+                    osc.start(start);
+                    osc.stop(start + 0.045);
+                }
+            },
+
+            update(dt, effectiveIntensity, totalWind) {
+                if (!this.ctx || !this.isRunning) return;
+                const now = this.ctx.currentTime;
+
+                // Modulate fire roar organically
+                const roarFreq = 135 + effectiveIntensity * 145 + (state.flicker - 1) * 80;
+                const roarGain = 0.22 + effectiveIntensity * 0.34;
+                this.fireFilter.frequency.setTargetAtTime(Math.max(80, roarFreq), now, 0.1);
+                this.fireGain.gain.setTargetAtTime(Math.min(0.85, roarGain), now, 0.1);
+
+                // Modulate night wind
+                const windMag = Math.abs(totalWind);
+                this.windFilter.frequency.setTargetAtTime(260 + windMag * 520, now, 0.25);
+                this.windGain.gain.setTargetAtTime(0.04 + windMag * 0.22, now, 0.25);
+
+                // Schedule random crackles
+                this.crackleTimer -= dt;
+                if (this.crackleTimer <= 0) {
+                    this.triggerCrackle(0.5 + effectiveIntensity * 0.65);
+                    this.crackleTimer = rand(0.08, 0.55) / Math.max(0.3, effectiveIntensity);
+                }
+
+                // Schedule occasional crickets
+                this.cricketTimer -= dt;
+                if (this.cricketTimer <= 0) {
+                    this.triggerCricket();
+                    this.cricketTimer = rand(2.2, 6.5);
+                }
+            }
+        };
+
+        // =========================================================================
+        // 6. RENDERING PIPELINE
+        // =========================================================================
+        function drawSkyAndMoon(glowStrength) {
+            // Deep twilight-to-midnight gradient
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, height * 0.78);
+            skyGrad.addColorStop(0, '#030612');
+            skyGrad.addColorStop(0.45, '#091126');
+            skyGrad.addColorStop(0.82, '#131d38');
+            skyGrad.addColorStop(1, '#1b2238');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, width, height);
+
+            // Subtle warm atmospheric haze from the campfire on the night sky
+            const skyGlow = ctx.createRadialGradient(
+                fireX, fireY, 10,
+                fireX, fireY, Math.max(width, height) * 0.65
+            );
+            skyGlow.addColorStop(0, `rgba(255, 115, 30, ${0.18 * glowStrength})`);
+            skyGlow.addColorStop(0.4, `rgba(180, 65, 20, ${0.07 * glowStrength})`);
+            skyGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = skyGlow;
+            ctx.fillRect(0, 0, width, height);
+
+            // Twinkling Stars
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+                const twinkle = 0.55 + 0.45 * Math.sin(state.time * s.speed + s.phase);
+                ctx.globalAlpha = s.baseAlpha * twinkle;
+                ctx.fillStyle = s.tint;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // Occasional Shooting Stars
+            if (Math.random() < 0.0025 && shootingStars.length < 2) {
+                shootingStars.push({
+                    x: rand(width * 0.1, width * 0.85),
+                    y: rand(height * 0.05, height * 0.32),
+                    vx: rand(260, 460) * (Math.random() > 0.5 ? 1 : -1),
+                    vy: rand(90, 180),
+                    age: 0,
+                    life: rand(0.55, 0.95)
+                });
+            }
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const st = shootingStars[i];
+                const prog = st.age / st.life;
+                const alpha = Math.sin(prog * Math.PI);
+                const tailLen = 0.14;
+                const grad = ctx.createLinearGradient(
+                    st.x, st.y,
+                    st.x - st.vx * tailLen, st.y - st.vy * tailLen
+                );
+                grad.addColorStop(0, `rgba(255, 250, 235, ${alpha * 0.9})`);
+                grad.addColorStop(1, 'rgba(255, 250, 235, 0)');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 1.6;
+                ctx.beginPath();
+                ctx.moveTo(st.x, st.y);
+                ctx.lineTo(st.x - st.vx * tailLen, st.y - st.vy * tailLen);
+                ctx.stroke();
+            }
+
+            // Soft Glowing Crescent Moon (Upper Left)
+            const moonX = width * 0.18;
+            const moonY = height * 0.17;
+            const moonR = Math.max(20, Math.min(34, width * 0.028));
+
+            const moonGlow = ctx.createRadialGradient(moonX, moonY, moonR * 0.5, moonX, moonY, moonR * 5.2);
+            moonGlow.addColorStop(0, 'rgba(220, 232, 255, 0.22)');
+            moonGlow.addColorStop(0.45, 'rgba(160, 190, 245, 0.07)');
+            moonGlow.addColorStop(1, 'rgba(160, 190, 245, 0)');
+            ctx.fillStyle = moonGlow;
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR * 5.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Crescent shape via offscreen-free path clipping
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+            ctx.fillStyle = '#eef4ff';
+            ctx.fill();
+
+            ctx.globalCompositeOperation = 'destination-out';
+            // Instead of destination-out (which would punch through the sky), paint sky-matched shadow disc:
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.beginPath();
+            ctx.arc(moonX + moonR * 0.42, moonY - moonR * 0.18, moonR * 0.92, 0, Math.PI * 2);
+            ctx.fillStyle = '#070e21';
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawHillsAndForest(totalWind, glowStrength) {
+            // Distant Hills
+            const hillColors = ['#0a1224', '#080e1c'];
+            hills.forEach((pts, idx) => {
+                ctx.fillStyle = hillColors[idx];
+                ctx.beginPath();
+                ctx.moveTo(0, height);
+                for (let i = 0; i < pts.length; i++) {
+                    ctx.lineTo(pts[i].x, pts[i].y);
+                }
+                ctx.lineTo(width, height);
+                ctx.closePath();
+                ctx.fill();
+            });
+
+            // Pine Tree Layers
+            drawTreeLayer(treesBack, '#070c17', totalWind * 0.5, 0);
+            drawTreeLayer(treesMid, '#050811', totalWind * 0.85, glowStrength * 0.35);
+            drawTreeLayer(treesFront, '#03050a', totalWind * 1.15, glowStrength * 0.65);
+        }
+
+        function drawTreeLayer(trees, baseColor, windAmt, rimStrength) {
+            for (let i = 0; i < trees.length; i++) {
+                const t = trees[i];
+                const sway = (Math.sin(state.time * t.swaySpeed + t.swayPhase) * 3.5 + windAmt * 14) * scaleFactor;
+
+                ctx.fillStyle = baseColor;
+                // Trunk
+                ctx.fillRect(t.x - t.w * 0.08, t.baseY - t.h * 0.25, t.w * 0.16, t.h * 0.32);
+
+                // Layered pine boughs
+                for (let tier = 0; tier < t.tiers; tier++) {
+                    const frac = tier / t.tiers;
+                    const tierTopY = t.baseY - t.h * (0.35 + frac * 0.68);
+                    const tierBotY = t.baseY - t.h * (0.14 + frac * 0.56);
+                    const tierW = t.w * (1 - frac * 0.62);
+                    const tierSway = sway * (0.25 + frac * 0.85);
+
+                    ctx.beginPath();
+                    ctx.moveTo(t.x + tierSway, tierTopY);
+                    ctx.lineTo(t.x - tierW * 0.5 + tierSway * 0.5, tierBotY);
+                    ctx.lineTo(t.x + tierW * 0.5 + tierSway * 0.5, tierBotY);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    // Subtle warm rim light on inner edge facing the campfire
+                    if (rimStrength > 0.05) {
+                        const distToFire = Math.abs(t.x - fireX);
+                        const prox = Math.max(0, 1 - distToFire / (width * 0.48));
+                        if (prox > 0.05) {
+                            const side = t.x < fireX ? 1 : -1;
+                            ctx.strokeStyle = `rgba(255, 130, 45, ${prox * rimStrength * 0.26})`;
+                            ctx.lineWidth = 1.4;
+                            ctx.beginPath();
+                            ctx.moveTo(t.x + tierSway, tierTopY);
+                            ctx.lineTo(t.x + side * tierW * 0.5 + tierSway * 0.5, tierBotY);
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+        }
+
+        function drawFireflies() {
+            if (!state.firefliesEnabled) return;
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            for (let i = 0; i < fireflies.length; i++) {
+                const f = fireflies[i];
+                const pulse = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(state.time * f.pulseSpeed + f.phase));
+                const r = f.size * (2.2 + pulse * 2.5);
+                const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
+                grad.addColorStop(0, `rgba(235, 255, 150, ${0.85 * pulse})`);
+                grad.addColorStop(0.4, `rgba(160, 230, 70, ${0.35 * pulse})`);
+                grad.addColorStop(1, 'rgba(100, 200, 40, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        function drawGroundAndFirelight(glowStrength) {
+            const groundY = height * 0.74;
+            const groundGrad = ctx.createLinearGradient(0, groundY, 0, height);
+            groundGrad.addColorStop(0, '#070910');
+            groundGrad.addColorStop(0.35, '#0b0c12');
+            groundGrad.addColorStop(1, '#05060a');
+            ctx.fillStyle = groundGrad;
+            ctx.fillRect(0, groundY, width, height - groundY);
+
+            // Dynamic flickering radial firelight cast across the ground
+            const lightRx = (260 + glowStrength * 220) * scaleFactor;
+            const lightRy = (85 + glowStrength * 70) * scaleFactor;
+
+            ctx.save();
+            ctx.translate(fireX, fireY + 12 * scaleFactor);
+            ctx.scale(1, lightRy / lightRx);
+            const groundLight = ctx.createRadialGradient(0, 0, 10, 0, 0, lightRx);
+            groundLight.addColorStop(0, `rgba(255, 145, 45, ${0.52 * glowStrength})`);
+            groundLight.addColorStop(0.35, `rgba(220, 82, 20, ${0.26 * glowStrength})`);
+            groundLight.addColorStop(0.7, `rgba(120, 35, 12, ${0.09 * glowStrength})`);
+            groundLight.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = groundLight;
+            ctx.beginPath();
+            ctx.arc(0, 0, lightRx, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawStone(st, glowStrength) {
+            ctx.save();
+            ctx.translate(st.x, st.y);
+
+            // Shadow under stone
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+            ctx.beginPath();
+            ctx.ellipse(0, st.ry * 0.55, st.rx * 1.05, st.ry * 0.55, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Stone body path
+            ctx.beginPath();
+            ctx.moveTo(st.verts[0].x, st.verts[0].y);
+            for (let i = 1; i < st.verts.length; i++) {
+                ctx.lineTo(st.verts[i].x, st.verts[i].y);
+            }
+            ctx.closePath();
+
+            // Warm directional gradient facing the fire center
+            const dx = fireX - st.x;
+            const dy = fireY - st.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const nx = (dx / len) * st.rx * 0.65;
+            const ny = (dy / len) * st.ry * 0.65;
+
+            const sGrad = ctx.createRadialGradient(nx, ny, 2, 0, 0, st.rx * 1.35);
+            const warmR = Math.min(255, st.shade + 145 * glowStrength);
+            const warmG = Math.min(255, st.shade + 68 * glowStrength);
+            const warmB = Math.min(255, st.shade + 18 * glowStrength);
+            sGrad.addColorStop(0, `rgb(${warmR}, ${warmG}, ${warmB})`);
+            sGrad.addColorStop(0.55, `rgb(${st.shade + 12}, ${st.shade + 10}, ${st.shade + 14})`);
+            sGrad.addColorStop(1, `rgb(${st.shade * 0.5}, ${st.shade * 0.5}, ${st.shade * 0.65})`);
+
+            ctx.fillStyle = sGrad;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawCoalsAndLogs(glowStrength) {
+            // Glowing hot coal bed
+            ctx.save();
+            const bedGrad = ctx.createRadialGradient(
+                fireX, fireY + 8 * scaleFactor, 4,
+                fireX, fireY + 8 * scaleFactor, 76 * scaleFactor
+            );
+            bedGrad.addColorStop(0, `rgba(255, 110, 20, ${0.75 * Math.max(0.35, glowStrength)})`);
+            bedGrad.addColorStop(0.55, `rgba(180, 35, 5, ${0.45 * Math.max(0.3, glowStrength)})`);
+            bedGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = bedGrad;
+            ctx.beginPath();
+            ctx.ellipse(fireX, fireY + 8 * scaleFactor, 78 * scaleFactor, 22 * scaleFactor, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Individual pulsing coals
+            for (let i = 0; i < coals.length; i++) {
+                const c = coals[i];
+                const pulse = 0.55 + 0.45 * Math.sin(state.time * c.speed + c.phase);
+                const heat = pulse * Math.max(0.4, glowStrength);
+                ctx.fillStyle = `rgba(255, ${Math.floor(70 + heat * 130)}, ${Math.floor(15 + heat * 35)}, ${0.6 + heat * 0.4})`;
+                ctx.beginPath();
+                ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // Crossed Charred Wooden Logs
+            for (let i = 0; i < logs.length; i++) {
+                const l = logs[i];
+                const lx = fireX + l.dx * scaleFactor;
+                const ly = fireY + l.dy * scaleFactor;
+                const len = l.len * scaleFactor;
+                const thick = l.thick * scaleFactor;
+
+                ctx.save();
+                ctx.translate(lx, ly);
+                ctx.rotate(l.rot);
+
+                // Charred log body with warm top rim
+                const logGrad = ctx.createLinearGradient(0, -thick * 0.5, 0, thick * 0.5);
+                logGrad.addColorStop(0, `rgb(${Math.floor(45 + 95 * glowStrength)}, ${Math.floor(24 + 35 * glowStrength)}, 16)`);
+                logGrad.addColorStop(0.35, '#1d1411');
+                logGrad.addColorStop(1, '#0c0808');
+
+                ctx.fillStyle = logGrad;
+                ctx.beginPath();
+                ctx.roundRect(-len * 0.5, -thick * 0.5, len, thick, thick * 0.35);
+                ctx.fill();
+
+                // Pulsing glowing ember fissures on the charred bark
+                for (let c = 0; c < l.cracks.length; c++) {
+                    const cr = l.cracks[c];
+                    const pulse = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(state.time * 2.6 + cr.phase));
+                    const alpha = pulse * Math.min(1, 0.35 + glowStrength * 0.65);
+                    ctx.strokeStyle = `rgba(255, ${Math.floor(85 + pulse * 105)}, 20, ${alpha})`;
+                    ctx.lineWidth = 1.6 * scaleFactor;
+                    ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    ctx.moveTo(cr.t * len, cr.yOff * thick);
+                    ctx.lineTo((cr.t + cr.len) * len, (cr.yOff + 0.08) * thick);
+                    ctx.stroke();
+                }
+
+                ctx.restore();
+            }
+        }
+
+        function drawSmoke() {
+            for (let i = 0; i < smokes.length; i++) {
+                const s = smokes[i];
+                const prog = s.age / s.life;
+                const fade = Math.sin(prog * Math.PI);
+                const r = s.radius + (s.maxRadius - s.radius) * prog;
+                const grad = ctx.createRadialGradient(s.x, s.y, r * 0.1, s.x, s.y, r);
+                grad.addColorStop(0, `rgba(110, 120, 145, ${s.alpha * fade})`);
+                grad.addColorStop(1, 'rgba(60, 70, 95, 0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function drawFlames() {
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+
+            for (let i = 0; i < flames.length; i++) {
+                const f = flames[i];
+                const prog = f.age / f.life;
+                const r = f.radius * (1 - prog * 0.72);
+                if (r <= 0.5) continue;
+
+                const alpha = (1 - prog) * (prog < 0.12 ? prog / 0.12 : 1);
+
+                // Shift naturally from white-hot core -> yellow -> orange -> crimson
+                let rCol, gCol, bCol;
+                if (f.isCore && prog < 0.45) {
+                    rCol = 255;
+                    gCol = Math.floor(245 - prog * 140);
+                    bCol = Math.floor(215 - prog * 360);
+                } else if (prog < 0.4) {
+                    rCol = 255;
+                    gCol = Math.floor(210 - prog * 230);
+                    bCol = Math.floor(65 - prog * 130);
+                } else {
+                    const t = (prog - 0.4) / 0.6;
+                    rCol = Math.floor(255 - t * 65);
+                    gCol = Math.floor(118 - t * 95);
+                    bCol = Math.floor(12);
+                }
+
+                const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r);
+                grad.addColorStop(0, `rgba(${rCol}, ${Math.max(0, gCol)}, ${Math.max(0, bCol)}, ${alpha * 0.62})`);
+                grad.addColorStop(0.5, `rgba(${rCol}, ${Math.max(0, gCol * 0.65)}, 10, ${alpha * 0.28})`);
+                grad.addColorStop(1, 'rgba(180, 20, 0, 0)');
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                // Slightly elongated flame teardrop
+                ctx.ellipse(f.x, f.y, r * 0.82, r * 1.18, 0, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function drawEmbers() {
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            for (let i = 0; i < embers.length; i++) {
+                const e = embers[i];
+                const prog = e.age / e.life;
+                const alpha = Math.max(0, 1 - prog);
+                const r = e.size * (1 - prog * 0.5);
+
+                const g = Math.floor(235 - prog * 175);
+                const b = Math.floor(140 * Math.max(0, 1 - prog * 2.2));
+
+                // Soft ember glow
+                ctx.fillStyle = `rgba(255, ${Math.max(30, g)}, ${b}, ${alpha * 0.45})`;
+                ctx.beginPath();
+                ctx.arc(e.x, e.y, r * 2.6, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Hot center
+                ctx.fillStyle = `rgba(255, ${Math.min(255, g + 45)}, ${Math.min(255, b + 80)}, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(e.x, e.y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        // =========================================================================
+        // 7. MAIN SIMULATION LOOP (60FPS WITH DELTA TIME)
+        // =========================================================================
+        let lastTime = performance.now();
+        let flameAcc = 0;
+        let emberAcc = 0;
+        let smokeAcc = 0;
+
+        function update(dt) {
+            state.time += dt;
+            for (const star of stars) {
+                star.x += star.driftX * dt;
+                star.y += star.driftY * dt;
+                if (star.x < 0) star.x = width;
+                if (star.x > width) star.x = 0;
+                if (star.y < 0) star.y = height * 0.65;
+                if (star.y > height * 0.65) star.y = 0;
+            }
+
+            // Decay stoke boost & pointer breeze smoothly
+            state.stokeBoost = Math.max(0, state.stokeBoost - dt * 0.28);
+            state.mouseBreeze *= Math.pow(0.08, dt);
+
+            const effectiveIntensity = Math.min(2.0, state.intensity + state.stokeBoost);
+            const totalWind = state.wind + state.mouseBreeze;
+
+            // Organic firelight flicker
+            if (Math.random() < 0.25) {
+                state.flickerTarget = 0.86 + Math.random() * 0.28;
+            }
+            state.flicker += (state.flickerTarget - state.flicker) * Math.min(1, dt * 14);
+
+            // Spawn Flames
+            const flameRate = 55 + effectiveIntensity * 95;
+            flameAcc += dt * flameRate;
+            while (flameAcc >= 1) {
+                spawnFlame(effectiveIntensity);
+                flameAcc -= 1;
+            }
+
+            // Spawn Embers
+            const emberRate = 5 + effectiveIntensity * 14;
+            emberAcc += dt * emberRate;
+            while (emberAcc >= 1) {
+                spawnEmber(effectiveIntensity);
+                emberAcc -= 1;
+            }
+
+            // Spawn Smoke
+            const smokeRate = 2.5 + effectiveIntensity * 3.5;
+            smokeAcc += dt * smokeRate;
+            while (smokeAcc >= 1) {
+                spawnSmoke(effectiveIntensity);
+                smokeAcc -= 1;
+            }
+
+            // Update Flames
+            for (let i = flames.length - 1; i >= 0; i--) {
+                const f = flames[i];
+                f.age += dt;
+                if (f.age >= f.life) {
+                    flames.splice(i, 1);
+                    continue;
+                }
+                const prog = f.age / f.life;
+                const turb = (smoothNoise(f.x * 0.015, state.time * 3.5 + f.seed) - 0.5) * 140 * scaleFactor;
+                f.x += (f.vx + turb + totalWind * (55 + prog * 110) * scaleFactor) * dt;
+                f.y += f.vy * dt;
+                // Gentle inward pull near the base to form natural flame tongues
+                f.vx += (fireX - f.x) * 0.85 * dt;
+            }
+
+            // Update Embers
+            for (let i = embers.length - 1; i >= 0; i--) {
+                const e = embers[i];
+                e.age += dt;
+                if (e.age >= e.life) {
+                    embers.splice(i, 1);
+                    continue;
+                }
+                const curlX = Math.sin(state.time * 4.2 + e.seed + e.y * 0.02) * 55 * scaleFactor;
+                e.x += (e.vx + curlX + totalWind * 135 * scaleFactor) * dt;
+                e.y += e.vy * dt;
+                e.vx *= Math.pow(0.45, dt);
+                e.vy *= Math.pow(0.75, dt);
+            }
+
+            // Update Smoke
+            for (let i = smokes.length - 1; i >= 0; i--) {
+                const s = smokes[i];
+                s.age += dt;
+                if (s.age >= s.life) {
+                    smokes.splice(i, 1);
+                    continue;
+                }
+                const drift = Math.sin(state.time * 1.2 + s.seed) * 18 * scaleFactor;
+                s.x += (s.vx + drift + totalWind * 95 * scaleFactor) * dt;
+                s.y += s.vy * dt;
+            }
+
+            // Update Shooting Stars
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const st = shootingStars[i];
+                st.age += dt;
+                st.x += st.vx * dt;
+                st.y += st.vy * dt;
+                if (st.age >= st.life) shootingStars.splice(i, 1);
+            }
+
+            // Update Fireflies
+            if (state.firefliesEnabled) {
+                for (let i = 0; i < fireflies.length; i++) {
+                    const f = fireflies[i];
+                    f.x += (f.vx + Math.sin(state.time * 0.8 + f.phase) * 10 + totalWind * 18) * dt;
+                    f.y += (f.vy + Math.cos(state.time * 0.9 + f.phase) * 8) * dt;
+
+                    if (f.x < -20) f.x = width + 20;
+                    if (f.x > width + 20) f.x = -20;
+                    if (f.y < height * 0.38) f.vy = Math.abs(f.vy);
+                    if (f.y > height * 0.82) f.vy = -Math.abs(f.vy);
+                }
+            }
+
+            // Update Procedural Audio
+            audioEngine.update(dt, effectiveIntensity, totalWind);
+        }
+
+        function render() {
+            const effectiveIntensity = Math.min(2.0, state.intensity + state.stokeBoost);
+            const glowStrength = Math.min(1.45, (0.3 + effectiveIntensity * 0.65) * state.flicker);
+            const totalWind = state.wind + state.mouseBreeze;
+
+            drawSkyAndMoon(glowStrength);
+            drawHillsAndForest(totalWind, glowStrength);
+            drawFireflies();
+            drawGroundAndFirelight(glowStrength);
+
+            // Back stones (behind fire)
+            for (let i = 0; i < stones.length; i++) {
+                if (!stones[i].isFront) drawStone(stones[i], glowStrength);
+            }
+
+            drawSmoke();
+            drawCoalsAndLogs(glowStrength);
+            drawFlames();
+            drawEmbers();
+
+            // Front stones (in front of fire base)
+            for (let i = 0; i < stones.length; i++) {
+                if (stones[i].isFront) drawStone(stones[i], glowStrength);
+            }
+        }
+
+        function animate(now) {
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+
+            update(dt);
+            render();
+            requestAnimationFrame(animate);
+        }
+
+        // =========================================================================
+        // 8. RESPONSIVE RESIZE & INTERACTIVITY
+        // =========================================================================
+        function handleResize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            generateEnvironment();
+        }
+
+        window.addEventListener('resize', handleResize);
+
+        // Click / Tap canvas to stoke the fire
+        canvas.addEventListener('pointerdown', (e) => {
+            const dist = Math.hypot(e.clientX - fireX, e.clientY - fireY);
+            if (dist < 240 * scaleFactor) {
+                stokeFire();
+            } else {
+                // Gentle spark nudge even if clicking elsewhere
+                state.stokeBoost = Math.min(1.0, state.stokeBoost + 0.25);
+                for (let i = 0; i < 8; i++) spawnEmber(state.intensity + 0.4, true);
+            }
+        });
+
+        // Subtle pointer breeze when moving across the canvas
+        window.addEventListener('pointermove', (e) => {
+            if (state.lastPointerX !== null) {
+                const dx = e.clientX - state.lastPointerX;
+                state.mouseBreeze = Math.max(-0.9, Math.min(0.9, state.mouseBreeze + dx * 0.0045));
+            }
+            state.lastPointerX = e.clientX;
+        });
+
+        // =========================================================================
+        // 9. UI CONTROLS WIRING
+        // =========================================================================
+        const stokeBtn = document.getElementById('stokeBtn');
+        const intensitySlider = document.getElementById('intensitySlider');
+        const intensityVal = document.getElementById('intensityVal');
+        const windSlider = document.getElementById('windSlider');
+        const windVal = document.getElementById('windVal');
+        const audioToggleBtn = document.getElementById('audioToggleBtn');
+        const audioDot = document.getElementById('audioDot');
+        const audioLabel = document.getElementById('audioLabel');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeVal = document.getElementById('volumeVal');
+        const firefliesToggleBtn = document.getElementById('firefliesToggleBtn');
+        const collapseBtn = document.getElementById('collapseBtn');
+        const collapseChevron = document.getElementById('collapseChevron');
+        const panelBody = document.getElementById('panelBody');
+        const zenToggleBtn = document.getElementById('zenToggleBtn');
+        const zenLabel = document.getElementById('zenLabel');
+        const controlWrapper = document.getElementById('controlWrapper');
+        const titleBadge = document.getElementById('titleBadge');
+
+        function saveSettings() {
+            try {
+                localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+                    intensity: state.intensity,
+                    wind: state.wind,
+                    volume: audioEngine.volume,
+                    firefliesEnabled: state.firefliesEnabled,
+                    audioEnabled: audioEnabledPreference,
+                    panelCollapsed: isCollapsed,
+                    zenMode: isZen
+                }));
+            } catch (err) {
+                console.warn('Unable to save campfire settings:', err);
+            }
+        }
+
+        function updateWindLabel() {
+            if (Math.abs(state.wind) < 0.08) {
+                windVal.textContent = 'Calm';
+            } else {
+                const dir = state.wind > 0 ? 'East' : 'West';
+                const str = Math.abs(state.wind) > 0.6 ? 'Strong' : 'Light';
+                windVal.textContent = `${str} ${dir}`;
+            }
+        }
+
+        function updateAudioButton(active, pending = false) {
+            audioLabel.textContent = active || pending ? 'Audio On' : 'Audio Off';
+            audioDot.className = active || pending
+                ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
+                : 'w-2 h-2 rounded-full bg-slate-400';
+            audioToggleBtn.title = pending ? 'Audio will start after your next interaction' : 'Toggle soundscape';
+        }
+
+        function updateFirefliesButton() {
+            firefliesToggleBtn.textContent = state.firefliesEnabled ? 'On' : 'Off';
+            firefliesToggleBtn.className = state.firefliesEnabled
+                ? 'px-3 py-1 rounded-lg text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 hover:bg-emerald-500/30 transition'
+                : 'px-3 py-1 rounded-lg text-xs font-medium bg-white/10 text-slate-300 border border-white/10 hover:bg-white/15 transition';
+        }
+
+        async function restoreAudioOnGesture(event) {
+            if (!restoreAudioPending || (event.target.closest && event.target.closest('#audioToggleBtn'))) return;
+            const version = audioPreferenceVersion;
+            const active = await audioEngine.setEnabled(true);
+            if (version !== audioPreferenceVersion) {
+                await audioEngine.setEnabled(audioEnabledPreference);
+                return;
+            }
+            if (!active) {
+                updateAudioButton(false, true);
+                return;
+            }
+            restoreAudioPending = false;
+            document.removeEventListener('pointerdown', restoreAudioOnGesture, true);
+            document.removeEventListener('keydown', restoreAudioOnGesture, true);
+            audioEnabledPreference = true;
+            updateAudioButton(audioEnabledPreference);
+            saveSettings();
+        }
+
+        intensitySlider.value = state.intensity;
+        intensityVal.textContent = `${Math.round(((state.intensity - 0.15) / (1.45 - 0.15)) * 100)}%`;
+        windSlider.value = state.wind;
+        updateWindLabel();
+        volumeSlider.value = settings.volume;
+        volumeVal.textContent = `${Math.round(settings.volume * 100)}%`;
+        audioEngine.setVolume(settings.volume);
+        updateAudioButton(false, restoreAudioPending);
+        updateFirefliesButton();
+        panelBody.classList.toggle('hidden', isCollapsed);
+        collapseChevron.style.transform = isCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+        controlWrapper.classList.toggle('ui-hidden', isZen);
+        titleBadge.classList.toggle('ui-hidden', isZen);
+        zenLabel.textContent = isZen ? 'Show UI' : 'Zen Mode';
+
+        document.addEventListener('pointerdown', restoreAudioOnGesture, true);
+        document.addEventListener('keydown', restoreAudioOnGesture, true);
+
+        if (audioEnabledPreference) {
+            const version = audioPreferenceVersion;
+            audioEngine.setEnabled(true).then(async (active) => {
+                if (version !== audioPreferenceVersion) {
+                    await audioEngine.setEnabled(audioEnabledPreference);
+                    return;
+                }
+                if (active) {
+                    restoreAudioPending = false;
+                    document.removeEventListener('pointerdown', restoreAudioOnGesture, true);
+                    document.removeEventListener('keydown', restoreAudioOnGesture, true);
+                    updateAudioButton(true);
+                } else {
+                    restoreAudioPending = true;
+                    updateAudioButton(false, true);
+                }
+                saveSettings();
+            });
+        }
+
+        stokeBtn.addEventListener('click', stokeFire);
+
+        intensitySlider.addEventListener('input', (e) => {
+            state.intensity = parseFloat(e.target.value);
+            const pct = Math.round(((state.intensity - 0.15) / (1.45 - 0.15)) * 100);
+            intensityVal.textContent = `${pct}%`;
+            saveSettings();
+        });
+
+        windSlider.addEventListener('input', (e) => {
+            state.wind = parseFloat(e.target.value);
+            updateWindLabel();
+            saveSettings();
+        });
+
+        audioToggleBtn.addEventListener('click', async () => {
+            audioPreferenceVersion++;
+            const enabling = !audioEnabledPreference;
+            restoreAudioPending = false;
+            document.removeEventListener('pointerdown', restoreAudioOnGesture, true);
+            document.removeEventListener('keydown', restoreAudioOnGesture, true);
+            const active = await audioEngine.setEnabled(enabling);
+            audioEnabledPreference = enabling && active;
+            updateAudioButton(audioEnabledPreference);
+            saveSettings();
+        });
+
+        volumeSlider.addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            audioEngine.setVolume(v);
+            volumeVal.textContent = `${Math.round(v * 100)}%`;
+            saveSettings();
+        });
+
+        firefliesToggleBtn.addEventListener('click', () => {
+            state.firefliesEnabled = !state.firefliesEnabled;
+            updateFirefliesButton();
+            saveSettings();
+        });
+
+        collapseBtn.addEventListener('click', () => {
+            isCollapsed = !isCollapsed;
+            panelBody.classList.toggle('hidden', isCollapsed);
+            collapseChevron.style.transform = isCollapsed ? 'rotate(180deg)' : 'rotate(0deg)';
+            saveSettings();
+        });
+
+        zenToggleBtn.addEventListener('click', () => {
+            isZen = !isZen;
+            controlWrapper.classList.toggle('ui-hidden', isZen);
+            titleBadge.classList.toggle('ui-hidden', isZen);
+            zenLabel.textContent = isZen ? 'Show UI' : 'Zen Mode';
+            saveSettings();
+        });
+
+        // Start simulation on window load
+        window.onload = function () {
+            handleResize();
+            lastTime = performance.now();
+            requestAnimationFrame(animate);
+        };
+    })();
+    </script>
+</body>
+</html>

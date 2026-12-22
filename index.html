@@ -1,440 +1,2974 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rakesh Malik — Blog, Apps &amp; Projects</title>
-<meta name="description" content="Telebirding birding blog, RawSuite photography apps (Pick, Develop, StarStacker), utilities (myIDM, myFTP, SpendBuddy, BagBuddy), and InsectID by Rakesh Malik.">
-<meta name="theme-color" content="#0a0d14">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Rakesh Malik">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://rakeshmalik91.github.io/">
-<meta property="og:title" content="Rakesh Malik — Blog, Apps &amp; Projects">
-<meta property="og:description" content="Telebirding birding blog, RawSuite photography apps (Pick, Develop, StarStacker), utilities (myIDM, myFTP, SpendBuddy, BagBuddy), and InsectID by Rakesh Malik.">
-<meta property="og:image" content="https://rakeshmalik91.github.io/assets/social-preview.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rakesh Malik — Blog, Apps &amp; Projects">
-<meta name="twitter:description" content="Telebirding birding blog, RawSuite photography apps (Pick, Develop, StarStacker), utilities (myIDM, myFTP, SpendBuddy, BagBuddy), and InsectID by Rakesh Malik.">
-<meta name="twitter:image" content="https://rakeshmalik91.github.io/assets/social-preview.png">
-<style>
-  :root {
-    --bg: #0a0d14;
-    --surface: #121722;
-    --surface-2: #182030;
-    --border: rgba(148, 163, 184, 0.16);
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-    --accent: #3b82f6;
-    --accent-2: #60a5fa;
-    --green: #34d399;
-    --amber: #fbbf24;
-    --teal: #2dd4bf;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; line-height: 1.6; }
-  a { color: var(--accent-2); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 24px 0; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); gap: 16px; flex-wrap: wrap; }
-  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 18px; color: #fff; letter-spacing: -0.01em; }
-  .brand img { width: 32px; height: 32px; border-radius: 8px; display: block; }
-  nav { display: flex; gap: 20px; font-size: 14px; flex-wrap: wrap; }
-  nav a { color: var(--muted); }
-  nav a:hover { color: #fff; text-decoration: none; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rakesh Malik — Blog, Apps &amp; Projects</title>
+  <meta name="description"
+    content="Telebirding birding blog, RawSuite photography apps (Pick, Develop, StarStacker), utilities (myIDM, myFTP, SpendBuddy, BagBuddy), and InsectID by Rakesh Malik.">
+  <meta name="theme-color" content="#0a0d14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Rakesh Malik">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rakeshmalik91.github.io/">
+  <meta property="og:title" content="Rakesh Malik — Blog, Apps &amp; Projects">
+  <meta property="og:description"
+    content="Telebirding birding blog, RawSuite photography apps (Pick, Develop, StarStacker), utilities (myIDM, myFTP, SpendBuddy, BagBuddy), and InsectID by Rakesh Malik.">
+  <meta property="og:image" content="https://rakeshmalik91.github.io/assets/social-preview.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rakesh Malik — Blog, Apps &amp; Projects">
+  <meta name="twitter:description"
+    content="Telebirding birding blog, RawSuite photography apps (Pick, Develop, StarStacker), utilities (myIDM, myFTP, SpendBuddy, BagBuddy), and InsectID by Rakesh Malik.">
+  <meta name="twitter:image" content="https://rakeshmalik91.github.io/assets/social-preview.png">
+  <style>
+    :root {
+      --bg: #102a43;
+      --surface: rgba(11, 18, 32, 0.78);
+      --surface-2: rgba(24, 34, 54, 0.86);
+      --border: rgba(226, 232, 240, 0.16);
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #3b82f6;
+      --accent-2: #60a5fa;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --teal: #2dd4bf;
+    }
 
-  .hero { padding: 52px 0 32px; text-align: center; }
-  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.35); color: var(--accent-2); font-size: 12px; font-weight: 600; margin-bottom: 18px; }
-  h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.1; margin: 0 auto 14px; max-width: 740px; letter-spacing: -0.02em; }
-  .lead { font-size: 17.5px; color: var(--muted); max-width: 620px; margin: 0 auto 24px; }
+    * {
+      box-sizing: border-box;
+    }
 
-  .socials { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-  .social-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--muted);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
-  }
-  .social-btn:hover {
-    color: #fff;
-    border-color: rgba(96, 165, 250, 0.5);
-    background: var(--surface-2);
-    transform: translateY(-2px);
-    text-decoration: none;
-  }
-  .social-btn svg { width: 18px; height: 18px; fill: currentColor; }
-  .banner { margin: 28px auto 0; max-width: 760px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 56px rgba(0, 0, 0, 0.5); background: var(--surface); }
-  .banner img { width: 100%; display: block; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-  section.group { padding: 36px 0 12px; }
-  .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-  .group-head h2 { margin: 0; font-size: 22px; color: #fff; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
-  .group-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
-  .group-dot.green { background: var(--green); }
-  .group-dot.blue { background: var(--accent-2); }
-  .group-dot.amber { background: var(--amber); }
-  .group-dot.teal { background: var(--teal); }
-  .group-desc { margin: 0; font-size: 13.5px; color: var(--muted); }
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #1e3a5f 0%, #3b82b8 45%, #93c5fd 78%, #fde68a 92%, #fbbf24 100%) fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+      line-height: 1.6;
+    }
 
-  /* Featured Blog Card (Telebirding) */
-  .blog-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    transition: border-color 0.15s ease, transform 0.15s ease;
-  }
-  .blog-card:hover { border-color: rgba(52, 211, 153, 0.5); transform: translateY(-2px); }
-  @media (max-width: 780px) { .blog-card { grid-template-columns: 1fr; } }
-  .blog-media { position: relative; min-height: 250px; background: var(--surface-2); }
-  .blog-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .blog-body { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
-  .blog-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--green); }
-  .blog-title { display: flex; align-items: center; gap: 12px; }
-  .blog-title img { width: 36px; height: 36px; border-radius: 8px; }
-  .blog-title h3 { margin: 0; font-size: 26px; color: #fff; letter-spacing: -0.02em; }
-  .blog-body p { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
-  .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
-  .blog-tags span { font-size: 12px; color: #cbd5e1; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; }
+    a {
+      color: var(--accent-2);
+      text-decoration: none;
+    }
 
-  .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-  .card { width: calc(50% - 10px); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 13px; transition: border-color 0.15s ease, transform 0.15s ease; }
-  @media (max-width: 680px) { .card { width: 100%; } }
-  .card:hover { border-color: rgba(96, 165, 250, 0.45); transform: translateY(-2px); }
-  .card.amber:hover { border-color: rgba(251, 191, 36, 0.45); }
-  .card.teal:hover { border-color: rgba(45, 212, 191, 0.45); }
-  .card-head { display: flex; align-items: center; gap: 14px; }
-  .card-head img { width: 46px; height: 46px; border-radius: 11px; object-fit: contain; background: var(--surface-2); flex-shrink: 0; }
-  .card-head h3 { margin: 0; font-size: 19px; color: #fff; letter-spacing: -0.01em; }
-  .card-sub { font-size: 12.5px; color: var(--muted); }
-  .card p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
-  .card-tag { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--muted); background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; text-transform: uppercase; letter-spacing: 0.04em; }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
-  .btn { padding: 8px 14px; border-radius: 9px; font-weight: 600; font-size: 13px; border: 1px solid var(--border); background: var(--surface-2); color: #fff; display: inline-flex; align-items: center; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); }
-  .btn.primary.green { background: #10b981; border-color: #10b981; color: #052e16; }
-  .btn.primary.amber { background: #f59e0b; border-color: #f59e0b; color: #1c1917; }
-  .btn.primary.teal { background: #14b8a6; border-color: #14b8a6; color: #042f2e; }
-  .btn:hover { filter: brightness(1.08); text-decoration: none; }
+    a:hover {
+      text-decoration: underline;
+    }
 
-  footer { margin-top: 48px; padding: 28px 0 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13.5px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
-  .footer-socials { display: flex; gap: 14px; align-items: center; }
-  .footer-socials a { color: var(--muted); display: inline-flex; transition: color 0.15s ease; }
-  .footer-socials a:hover { color: #fff; }
-  .footer-socials svg { width: 17px; height: 17px; fill: currentColor; }
-</style>
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    body.game-active {
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+
+    body.game-active .wrap {
+      opacity: 0;
+      transform: scale(0.985);
+      pointer-events: none;
+    }
+
+    body.game-active #bird-sky {
+      pointer-events: auto;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    #bird-sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #butterfly-garden {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body.butterfly-active {
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+
+    body.butterfly-active .wrap {
+      opacity: 0;
+      transform: scale(0.985);
+      pointer-events: none;
+    }
+
+    body.butterfly-active #butterfly-garden {
+      pointer-events: auto;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    body.campfire-active {
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+
+    body.campfire-active .wrap {
+      opacity: 0;
+      transform: scale(0.985);
+      pointer-events: none;
+    }
+
+    body.campfire-hover { cursor: pointer; }
+
+    body.campfire-active #bird-sky,
+    body.campfire-active #butterfly-garden {
+      visibility: hidden;
+    }
+
+    .campfire-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(0.08);
+      transform-origin: 42px calc(100% - 46px);
+      transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1), visibility 0.55s ease;
+    }
+
+    body.campfire-active .campfire-ui {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .campfire-ui { transition: none; transform: none; }
+    }
+
+    .campfire-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #040714;
+      pointer-events: auto;
+    }
+
+    .campfire-back {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      z-index: 1;
+      pointer-events: auto;
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(10, 14, 28, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff7ed;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .campfire-back:hover {
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    /* In-place Butterfly Garden overlay */
+    .butterfly-ui {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    body.butterfly-active .butterfly-ui {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    #butterfly-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+    #butterfly-left, #butterfly-right { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+    #butterfly-right { align-items: flex-end; }
+    .butterfly-pill {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 4px 16px rgba(30, 60, 80, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .butterfly-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #4b6b7a;
+    }
+    #butterfly-score { font-size: 22px; font-weight: 800; color: #22475a; font-variant-numeric: tabular-nums; }
+    #butterfly-best { font-size: 15px; font-weight: 700; color: #3d6473; font-variant-numeric: tabular-nums; }
+    #butterfly-combo {
+      font-size: 14px;
+      font-weight: 800;
+      color: #b4591f;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    #butterfly-combo.show { opacity: 1; transform: scale(1); }
+    #butterfly-mute {
+      pointer-events: auto;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #3d6473;
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 4px 16px rgba(30, 60, 80, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-radius: 999px;
+    }
+    #butterfly-mute:active { transform: translateY(1px); }
+    #butterfly-hint {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      max-width: calc(100% - 32px);
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(43, 93, 110, 0.88);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      pointer-events: none;
+      opacity: 1;
+      transition: opacity 0.6s ease;
+    }
+    #butterfly-hint.hide { opacity: 0; }
+    #butterfly-toast {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translate(-50%, -8px);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(43, 93, 110, 0.92);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #butterfly-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .butterfly-overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(20, 50, 70, 0.35);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: opacity 0.3s ease;
+    }
+    .butterfly-overlay.hidden { opacity: 0; pointer-events: none; }
+    .butterfly-card {
+      width: min(430px, 100%);
+      padding: 28px 28px 22px;
+      border-radius: 26px;
+      text-align: center;
+      background: linear-gradient(180deg, #ffffff, #fff6ea);
+      box-shadow: 0 24px 70px rgba(20, 50, 70, 0.32);
+    }
+    .butterfly-logo {
+      font-size: clamp(28px, 7vw, 36px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #2b5d6e;
+    }
+    .butterfly-tag { margin: 6px 0 16px; color: #5b7783; font-size: 14px; }
+    .butterfly-how {
+      display: grid;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f2f8f6;
+      color: #3d5a66;
+      font-size: 14px;
+      text-align: left;
+    }
+    .butterfly-how b { color: #2b5d6e; }
+    #butterfly-startBtn {
+      margin-top: 18px;
+      padding: 14px 36px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(180deg, #ffb45e, #f9813b);
+      box-shadow: 0 8px 22px rgba(249, 129, 59, 0.42);
+    }
+    #butterfly-startBtn:active { transform: translateY(1px); }
+    .butterfly-best { margin-top: 12px; font-size: 13px; color: #6b8590; }
+
+    /* In-place Morning Birdwatch overlay */
+    .game-ui {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    body.game-active .game-ui {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .game-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+      flex-wrap: wrap;
+    }
+
+    .game-hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .game-pill {
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    button.game-pill {
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.game-pill:hover {
+      background: rgba(30, 41, 59, 0.88);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+
+    button.game-pill:active {
+      transform: scale(0.96);
+    }
+
+    .game-flash {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+      transition: opacity 0.24s ease-out;
+    }
+
+    .game-hint {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.6s ease;
+    }
+
+    .game-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      padding: 20px;
+      pointer-events: auto;
+    }
+
+    .game-modal-backdrop.open {
+      display: flex;
+    }
+
+    .game-modal {
+      width: 100%;
+      max-width: 660px;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 20px 22px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+
+    .game-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .game-modal-head h2 {
+      margin: 0;
+      font-size: 20px;
+      color: #f8fafc;
+    }
+
+    .game-close-btn {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .game-modal-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .game-search {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .game-filter-btn {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .game-filter-btn.active {
+      background: rgba(16, 185, 129, 0.25);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #d1fae5;
+    }
+
+    .game-species-grid {
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 9px;
+      padding-right: 4px;
+      min-height: 120px;
+    }
+
+    .sp-card {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sp-card.unseen { opacity: 0.45; }
+    .sp-swatch { width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0; display: grid; place-items: center; font-size: 15px; border: 1px solid rgba(255, 255, 255, 0.14); }
+    .sp-meta { min-width: 0; }
+    .sp-name { font-weight: 700; font-size: 13px; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sp-sub { font-size: 11px; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rarity-Common { color: #94a3b8; }
+    .rarity-Uncommon { color: #38bdf8; }
+    .rarity-Rare { color: #fbbf24; }
+    .rarity-Epic { color: #c084fc; }
+    .empty-note { grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 28px 12px; font-size: 13.5px; }
+    .game-modal-foot { margin-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #94a3b8; }
+    .game-reset-btn { background: transparent; border: 1px solid rgba(248, 113, 113, 0.35); color: #fca5a5; border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
+
+    header {
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      gap: 16px;
+      flex-wrap: wrap;
+      text-shadow: 0 1px 6px rgba(2, 6, 23, 0.45);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 52px 0 32px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.1;
+      margin: 0 auto 14px;
+      max-width: 740px;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      text-shadow: 0 2px 16px rgba(2, 6, 23, 0.45);
+    }
+
+    .lead {
+      font-size: 17.5px;
+      color: #f1f5f9;
+      max-width: 620px;
+      margin: 0 auto 24px;
+      text-shadow: 0 1px 10px rgba(2, 6, 23, 0.5);
+    }
+
+    .socials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.28);
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .social-btn:hover {
+      color: #fff;
+      border-color: rgba(96, 165, 250, 0.5);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .social-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .banner {
+      margin: 28px auto 0;
+      max-width: 760px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.5);
+      background: var(--surface);
+    }
+
+    .banner img {
+      width: 100%;
+      display: block;
+    }
+
+    section.group {
+      padding: 36px 0 12px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(11, 18, 32, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .group-head h2 {
+      margin: 0;
+      font-size: 22px;
+      color: #fff;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .group-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .group-dot.green {
+      background: var(--green);
+    }
+
+    .group-dot.blue {
+      background: var(--accent-2);
+    }
+
+    .group-dot.amber {
+      background: var(--amber);
+    }
+
+    .group-dot.teal {
+      background: var(--teal);
+    }
+
+    .group-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Featured Blog Card (Telebirding) */
+    .blog-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.34);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .blog-card:hover {
+      border-color: rgba(52, 211, 153, 0.5);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 780px) {
+      .blog-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .blog-media {
+      position: relative;
+      min-height: 250px;
+      background: var(--surface-2);
+    }
+
+    .blog-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .blog-body {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .blog-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    .blog-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .blog-title img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    .blog-title h3 {
+      margin: 0;
+      font-size: 26px;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .blog-body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .blog-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .blog-tags span {
+      font-size: 12px;
+      color: #cbd5e1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 10px;
+    }
+
+    .grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      width: calc(50% - 10px);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.32);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    @media (max-width: 680px) {
+      .card {
+        width: 100%;
+      }
+    }
+
+    .card:hover {
+      border-color: rgba(96, 165, 250, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .card.amber:hover {
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .card.teal:hover {
+      border-color: rgba(45, 212, 191, 0.45);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .card-head img {
+      width: 46px;
+      height: 46px;
+      border-radius: 11px;
+      object-fit: contain;
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+
+    .card-head h3 {
+      margin: 0;
+      font-size: 19px;
+      color: #fff;
+      letter-spacing: -0.01em;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      flex: 1;
+    }
+
+    .card-tag {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn.primary.green {
+      background: #10b981;
+      border-color: #10b981;
+      color: #052e16;
+    }
+
+    .btn.primary.amber {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #1c1917;
+    }
+
+    .btn.primary.teal {
+      background: #14b8a6;
+      border-color: #14b8a6;
+      color: #042f2e;
+    }
+
+    .btn:hover {
+      filter: brightness(1.08);
+      text-decoration: none;
+    }
+
+    .game-icon-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .game-icon-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .game-icon-btn:hover {
+      border-color: rgba(167, 139, 250, 0.55);
+      background: var(--surface-2);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .game-icon-btn svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    footer {
+      margin-top: 48px;
+      margin-bottom: 24px;
+      padding: 20px 24px;
+      border-radius: 14px;
+      background: rgba(11, 18, 32, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .footer-socials a {
+      color: var(--muted);
+      display: inline-flex;
+      transition: color 0.15s ease;
+    }
+
+    .footer-socials a:hover {
+      color: #fff;
+    }
+
+    .footer-socials svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+  </style>
 </head>
+
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <img src="assets/favicon.svg" alt="RM logo" width="32" height="32">
-      <span>Rakesh Malik</span>
-    </div>
-    <nav>
-      <a href="#telebirding">Telebirding</a>
-      <a href="#rawsuite">RawSuite</a>
-      <a href="#utilities">Utilities</a>
-      <a href="#insect-id">More</a>
-      <a href="https://github.com/rakeshmalik91" target="_blank" rel="noopener noreferrer">GitHub</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="hero">
-      <div class="badge">Blog &amp; Open-Source Projects</div>
-      <h1>Stories &amp; Tools I Build.</h1>
-      <p class="lead">My bird watching blog, GPU-accelerated RAW photography software in Rust, everyday desktop &amp; web utilities, and offline AI wildlife tools.</p>
-
-      <div class="socials" aria-label="Social links">
-        <a class="social-btn" href="https://www.instagram.com/rakeshmalik.blog/" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
-        </a>
-        <a class="social-btn" href="https://github.com/rakeshmalik91" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        </a>
-        <a class="social-btn" href="https://www.linkedin.com/in/rakesh-malik-120bb140/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a class="social-btn" href="https://www.youtube.com/@RakeshMalik" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        </a>
-        <a class="social-btn" href="https://www.paypal.me/rakeshmalik91" title="PayPal" aria-label="PayPal" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg>
-        </a>
-        <a class="social-btn" href="https://play.google.com/store/apps/dev?id=5012843392143555659" title="Google Play" aria-label="Google Play" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
-        </a>
-        <a class="social-btn" href="https://store.steampowered.com/search/?developer=Rakesh%20Malik" title="Steam" aria-label="Steam" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
-        </a>
-        <a class="social-btn" href="https://www.shutterstock.com/g/rakeshmalik_photos" title="Shutterstock" aria-label="Shutterstock" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.95 7.26L9.00 7.74L8.05 9.00L8.05 10.74L8.37 11.37L10.11 12.47L13.26 12.95L14.05 13.58L14.21 14.21L14.05 14.68L12.95 15.47L10.58 15.32L9.95 14.84L9.47 13.89L7.89 13.89L7.89 14.68L8.68 15.95L10.11 16.74L13.89 16.74L14.84 16.26L15.79 15.00L15.95 13.89L15.47 12.47L14.05 11.53L10.26 10.74L9.79 10.26L9.79 9.32L10.89 8.53L12.63 8.53L13.42 8.84L14.21 10.11L15.63 10.11L15.63 9.00L14.84 7.89L13.58 7.26ZM8.37 5.37L8.53 5.68L15.32 5.68L14.84 4.89L12.95 4.11L10.74 4.11L8.84 4.89ZM8.37 18.32L8.37 18.63L9.16 19.26L10.89 19.89L13.42 19.74L15.32 18.63L15.32 18.32ZM9.00 2.53L14.68 2.53L12.00 1.89L10.26 2.05ZM9.00 21.47L10.42 21.95L13.26 21.95L14.68 21.47Z"/></svg>
-        </a>
-        <a class="social-btn" href="mailto:rakeshmalik91@example.com" title="Email" aria-label="Email">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5zm2.4.5 6.6 4.9 6.6-4.9z"/></svg>
-        </a>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="assets/favicon.svg" alt="RM logo" width="32" height="32">
+        <span>Rakesh Malik</span>
       </div>
-      <div class="banner">
-        <img src="assets/social-preview.png" alt="rakeshmalik91.github.io — Blog, Photography Apps &amp; Open-Source Projects">
-      </div>
-    </div>
+      <nav>
+        <a href="#telebirding">Telebirding</a>
+        <a href="#rawsuite">RawSuite</a>
+        <a href="#utilities">Utilities</a>
+        <a href="#insect-id">More</a>
+        <a href="https://github.com/rakeshmalik91" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
 
-    <!-- Telebirding (Featured Blog) -->
-    <section class="group" id="telebirding">
-      <div class="group-head">
-        <h2><span class="group-dot green"></span>Telebirding</h2>
-        <p class="group-desc">Personal bird watching &amp; photography blog</p>
-      </div>
-      <article class="blog-card">
-        <div class="blog-media">
-          <img src="https://firebasestorage.googleapis.com/v0/b/telebirding-49623.appspot.com/o/featured-images%2Fforest-wagtail.jpg?alt=media" alt="Forest Wagtail photographed on Telebirding">
+    <main>
+      <div class="hero">
+        <div class="badge">Blog &amp; Open-Source Projects</div>
+        <h1>Stories &amp; Tools I Build.</h1>
+        <p class="lead">My bird watching blog, GPU-accelerated RAW photography software in Rust, everyday desktop &amp;
+          web utilities, and offline AI wildlife tools.</p>
+
+        <div class="socials" aria-label="Social links">
+          <a class="social-btn" href="https://www.instagram.com/rakeshmalik.blog/" title="Instagram"
+            aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+            </svg>
+          </a>
+          <a class="social-btn" href="https://github.com/rakeshmalik91" title="GitHub" aria-label="GitHub"
+            target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+          </a>
+          <a class="social-btn" href="https://www.linkedin.com/in/rakesh-malik-120bb140/" title="LinkedIn"
+            aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+            </svg>
+          </a>
+          <a class="social-btn" href="https://www.youtube.com/@RakeshMalik" title="YouTube" aria-label="YouTube"
+            target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </a>
+          <a class="social-btn" href="https://www.paypal.me/rakeshmalik91" title="PayPal" aria-label="PayPal"
+            target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z" />
+            </svg>
+          </a>
+          <a class="social-btn" href="https://play.google.com/store/apps/dev?id=5012843392143555659" title="Google Play"
+            aria-label="Google Play" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" />
+            </svg>
+          </a>
+          <a class="social-btn" href="https://store.steampowered.com/search/?developer=Rakesh%20Malik" title="Steam"
+            aria-label="Steam" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z" />
+            </svg>
+          </a>
+          <a class="social-btn" href="https://www.shutterstock.com/g/rakeshmalik_photos" title="Shutterstock"
+            aria-label="Shutterstock" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M9.95 7.26L9.00 7.74L8.05 9.00L8.05 10.74L8.37 11.37L10.11 12.47L13.26 12.95L14.05 13.58L14.21 14.21L14.05 14.68L12.95 15.47L10.58 15.32L9.95 14.84L9.47 13.89L7.89 13.89L7.89 14.68L8.68 15.95L10.11 16.74L13.89 16.74L14.84 16.26L15.79 15.00L15.95 13.89L15.47 12.47L14.05 11.53L10.26 10.74L9.79 10.26L9.79 9.32L10.89 8.53L12.63 8.53L13.42 8.84L14.21 10.11L15.63 10.11L15.63 9.00L14.84 7.89L13.58 7.26ZM8.37 5.37L8.53 5.68L15.32 5.68L14.84 4.89L12.95 4.11L10.74 4.11L8.84 4.89ZM8.37 18.32L8.37 18.63L9.16 19.26L10.89 19.89L13.42 19.74L15.32 18.63L15.32 18.32ZM9.00 2.53L14.68 2.53L12.00 1.89L10.26 2.05ZM9.00 21.47L10.42 21.95L13.26 21.95L14.68 21.47Z" />
+            </svg>
+          </a>
+          <a class="social-btn" href="mailto:rakeshmalik91@example.com" title="Email" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5zm2.4.5 6.6 4.9 6.6-4.9z" />
+            </svg>
+          </a>
         </div>
-        <div class="blog-body">
-          <div class="blog-kicker">Featured Blog · Birding Journal</div>
-          <div class="blog-title">
-            <img src="assets/telebirding-icon.png" alt="Telebirding">
-            <h3>Telebirding</h3>
-          </div>
-          <p>My visual diary of avian encounters across the Indian subcontinent—featuring field sightings, expedition stories from Ladakh, Uttarakhand, and Rajasthan, photography logs, videos, and an interactive sighting map.</p>
-          <div class="blog-tags">
-            <span>Expedition Stories</span>
-            <span>Sightings Feed</span>
-            <span>Interactive Map</span>
-            <span>Photography</span>
-          </div>
-          <div class="actions">
-            <a class="btn primary green" href="https://telebirding.info/" target="_blank" rel="noopener noreferrer">Visit telebirding.info ↗</a>
-            <a class="btn" href="https://rakeshmalik91.github.io/telebirding/">About the Blog</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/telebirding" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
+      </div>
+
+      <!-- Telebirding (Featured Blog) -->
+      <section class="group" id="telebirding">
+        <div class="group-head">
+          <h2><span class="group-dot green"></span>Telebirding</h2>
+          <p class="group-desc">Personal bird watching &amp; photography blog</p>
         </div>
-      </article>
-    </section>
+        <article class="blog-card">
+          <div class="blog-media">
+            <img
+              src="https://firebasestorage.googleapis.com/v0/b/telebirding-49623.appspot.com/o/featured-images%2Fforest-wagtail.jpg?alt=media"
+              alt="Forest Wagtail photographed on Telebirding">
+          </div>
+          <div class="blog-body">
+            <div class="blog-kicker">Featured Blog · Birding Journal</div>
+            <div class="blog-title">
+              <img src="assets/telebirding-icon.png" alt="Telebirding">
+              <h3>Telebirding</h3>
+            </div>
+            <p>My visual diary of avian encounters across the Indian subcontinent—featuring field sightings, expedition
+              stories from Ladakh, Uttarakhand, and Rajasthan, photography logs, videos, and an interactive sighting
+              map.</p>
+            <div class="blog-tags">
+              <span>Expedition Stories</span>
+              <span>Sightings Feed</span>
+              <span>Interactive Map</span>
+              <span>Photography</span>
+            </div>
+            <div class="actions">
+              <a class="btn primary green" href="https://telebirding.info/" target="_blank"
+                rel="noopener noreferrer">Visit telebirding.info ↗</a>
+              <a class="btn" href="https://rakeshmalik91.github.io/telebirding/">About the Blog</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/telebirding" target="_blank"
+                rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </section>
 
-    <!-- RawSuite -->
-    <section class="group" id="rawsuite">
-      <div class="group-head">
-        <h2><span class="group-dot blue"></span>RawSuite</h2>
-        <p class="group-desc">Fast, GPU-accelerated RAW photography desktop apps written in Rust</p>
+      <!-- RawSuite -->
+      <section class="group" id="rawsuite">
+        <div class="group-head">
+          <h2><span class="group-dot blue"></span>RawSuite</h2>
+          <p class="group-desc">Fast, GPU-accelerated RAW photography desktop apps written in Rust</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-head">
+              <img src="assets/pick-icon.png" alt="RawSuite: Pick">
+              <div>
+                <h3>RawSuite: Pick</h3>
+                <div class="card-sub">Rust · wgpu · RAW Photo Culler</div>
+              </div>
+            </div>
+            <p>Ultra-fast, multi-tab GPU-accelerated RAW &amp; photo culler for 25,000+ files with seek-based embedded
+              preview extraction, AI burst grouping, and safe Recycle-Bin-only trash.</p>
+            <div class="actions">
+              <a class="btn primary" href="https://rakeshmalik91.github.io/rawsuite-pick/">Project Page</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-pick/releases" target="_blank"
+                rel="noopener noreferrer">Releases</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-pick" target="_blank"
+                rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <img src="assets/develop-icon.png" alt="RawSuite: Develop">
+              <div>
+                <h3>RawSuite: Develop</h3>
+                <div class="card-sub">Rust · wgpu · Local AI Editor</div>
+              </div>
+            </div>
+            <p>Non-destructive, scene-referred RAW photo editor with <code>wgpu</code> compute shaders, layers, local
+              ONNX AI denoise/sharpen/depth-aware lens blur/masking, AgX/Sigmoid tone mapping, and a headless CLI.</p>
+            <div class="actions">
+              <a class="btn primary" href="https://rakeshmalik91.github.io/rawsuite-develop/">Project Page</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-develop/releases" target="_blank"
+                rel="noopener noreferrer">Releases</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-develop" target="_blank"
+                rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <img src="assets/starstacker-icon.png" alt="RawSuite: StarStacker">
+              <div>
+                <h3>RawSuite: StarStacker</h3>
+                <div class="card-sub">Rust · In-Process RAW · CLI &amp; GUI</div>
+              </div>
+            </div>
+            <p>Combine RAW or raster sequences into star trails with in-process RAW decoding, ground/star stabilization,
+              brightness filtering, and MP4 trail video export.</p>
+            <div class="actions">
+              <a class="btn primary" href="https://rakeshmalik91.github.io/rawsuite-starstacker/">Project Page</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-starstacker/releases" target="_blank"
+                rel="noopener noreferrer">Releases</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-starstacker" target="_blank"
+                rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Utilities -->
+      <section class="group" id="utilities">
+        <div class="group-head">
+          <h2><span class="group-dot amber"></span>Utilities</h2>
+          <p class="group-desc">Desktop and web tools for downloads, local file sharing, finance, and travel</p>
+        </div>
+        <div class="grid">
+          <article class="card amber">
+            <div class="card-head">
+              <img src="assets/myidm-icon.png" alt="myIDM">
+              <div>
+                <h3>myIDM</h3>
+                <div class="card-sub">Python · PySide6 · Download Manager</div>
+              </div>
+            </div>
+            <p>High-speed download manager with segmented HTTP, BitTorrent, <code>yt-dlp</code> video downloads, browser
+              extension interception, antivirus scanning, and Tor/VPN kill switch privacy.</p>
+            <div class="actions">
+              <a class="btn primary amber" href="https://rakeshmalik91.github.io/my-idm/">Project Page</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/my-idm/releases" target="_blank"
+                rel="noopener noreferrer">Releases</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/my-idm" target="_blank"
+                rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card amber">
+            <div class="card-head">
+              <img src="assets/myftp-icon.png" alt="myFTP">
+              <div>
+                <h3>myFTP</h3>
+                <div class="card-sub">Python · PySide6 · HTTP File Server</div>
+              </div>
+            </div>
+            <p>Serve any local folder over HTTP with in-browser previews for videos, camera RAWs, PDFs, music, and
+              code—plus uploads and a cross-platform system tray app.</p>
+            <div class="actions">
+              <a class="btn primary amber" href="https://rakeshmalik91.github.io/my-ftp/">Project Page</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/my-ftp/releases" target="_blank"
+                rel="noopener noreferrer">Releases</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/my-ftp" target="_blank"
+                rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card amber">
+            <div class="card-head">
+              <img src="assets/spendbuddy-icon.svg" alt="SpendBuddy">
+              <div>
+                <h3>SpendBuddy</h3>
+                <div class="card-sub">Web &amp; Android · Finance Tracker</div>
+              </div>
+            </div>
+            <p>Offline-first personal finance tracker with AES-GCM end-to-end encryption, serverless Firebase sync,
+              refund linking, balance tracking, and SMS/email automation.</p>
+            <div class="actions">
+              <a class="btn primary amber" href="https://rakeshmalik91.github.io/spendbuddy/">Project Page</a>
+              <a class="btn" href="https://spendbuddy.web.app/" target="_blank" rel="noopener noreferrer">Live App ↗</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/spendbuddy" target="_blank"
+                rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card amber">
+            <div class="card-head">
+              <img src="assets/bagbuddy-icon.svg" alt="BagBuddy">
+              <div>
+                <h3>BagBuddy</h3>
+                <div class="card-sub">React · TypeScript · Luggage Balancer</div>
+              </div>
+            </div>
+            <p>Drag items and nested pouches into your bags to track every bag's total weight, extras, and limits with
+              offline weight lookup and optional cloud sync.</p>
+            <div class="actions">
+              <a class="btn primary amber" href="https://rakeshmalik91.github.io/bagbuddy/">Project Page</a>
+              <a class="btn" href="https://bag-buddy-f0896.web.app/" target="_blank" rel="noopener noreferrer">Live App
+                ↗</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/bagbuddy" target="_blank"
+                rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- More Apps & Games -->
+      <section class="group" id="insect-id">
+        <div class="group-head">
+          <h2><span class="group-dot teal"></span>More Apps & Games</h2>
+          <p class="group-desc">Standalone apps and legacy releases</p>
+        </div>
+        <div class="grid">
+          <article class="card teal">
+            <div class="card-head">
+              <img src="assets/insect-id-icon.png" alt="InsectID">
+              <div>
+                <h3>InsectID</h3>
+                <div class="card-sub">Android &amp; PyTorch · Deep Learning</div>
+              </div>
+            </div>
+            <p>Open-source Android app and ML pipeline for offline AI identification of Indian butterflies, moths,
+              dragonflies, damselflies, and cicadas—trained on 378k+ images across 4,767 species.</p>
+            <div class="actions">
+              <a class="btn primary teal" href="https://rakeshmalik91.github.io/insect-id/">Project Page</a>
+              <a class="btn" href="https://play.google.com/store/apps/details?id=com.rakeshmalik.insectid"
+                target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/insect-id" target="_blank"
+                rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <img
+                src="https://shared.akamai.steamstatic.com/community_assets/images/apps/371790/d1cddfe29ca99ebb330c7d14ce18447b64f1d7d4.jpg"
+                alt="Ramayana">
+              <div>
+                <h3>Ramayana</h3>
+                <div class="card-sub">RTS Game · Steam</div>
+              </div>
+              <span class="card-tag">Legacy</span>
+            </div>
+            <p>Real-time strategy game inspired by the Indian epic, originally released on Steam.</p>
+            <div class="actions">
+              <a class="btn" href="https://store.steampowered.com/app/371790/Ramayana/" target="_blank"
+                rel="noopener noreferrer">Steam Store ↗</a>
+              <a class="btn" href="https://github.com/rakeshmalik91/ramayana-rts" target="_blank"
+                rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+        <div class="game-icon-row">
+          <a class="game-icon-btn" id="start-birdgame" href="random/birdwatching-game/" title="Morning Birdwatch"
+            aria-label="Morning Birdwatch">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M6 19C9 15 14 14 19 15.5L27 14L22.5 18C21 22 15.5 24 9.5 22.5L4.5 25L7.5 21Z" fill="#06b6d4" />
+              <path d="M10.5 19.5C13 21.2 17 21.6 19.8 19.5L19 18L11.5 17.8Z" fill="#f97316" />
+              <path d="M11 16C12 10.5 16.5 7 20 8.5C18.2 11.5 17 14.5 16.5 17Z" fill="#0284c7" />
+              <circle cx="20.4" cy="15.8" r="1" fill="#0f172a" />
+              <path d="M23 14.6L28.5 13.8L23.5 16.2Z" fill="#fbbf24" />
+            </svg>
+          </a>
+          <a class="game-icon-btn" id="start-campfire" href="random/campfire/" title="Campfire" aria-label="Campfire">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16.2 3.5C17.4 8.1 13.1 9.5 14.3 13.1C11.9 12.4 11 10.4 11.5 8.4C7.2 12 6.2 16.3 7.7 20.1C9.1 23.5 12.2 25.5 16 25.5C20.9 25.5 24.5 22.1 24.5 17.4C24.5 13.2 21.8 9.1 16.2 3.5Z" fill="#f97316" />
+              <path d="M16.2 14.5C17 17.1 14.3 18.2 14.8 20.2C13.7 19.8 13.2 18.9 13.4 17.8C11.5 19.5 11.8 22.7 14.9 23.6C18.1 24.5 20.4 22.2 19.8 19.6C19.5 18 18.2 16.2 16.2 14.5Z" fill="#fde047" />
+              <path d="M6 27L13 24M26 27L19 24" stroke="#cbd5e1" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </a>
+          <a class="game-icon-btn" id="start-butterflygame" href="random/butterfly-catching-game/" title="Butterfly Garden"
+            aria-label="Butterfly Garden">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path
+                d="M16 15C13 9 5.5 6 4.5 11.5C3.7 15.8 8.5 17.5 14 16.5C9.5 18 6.5 21.5 9.2 24.5C11.5 27 14.8 23.5 16 18.5Z"
+                fill="#a78bfa" />
+              <path
+                d="M16 15C19 9 26.5 6 27.5 11.5C28.3 15.8 23.5 17.5 18 16.5C22.5 18 25.5 21.5 22.8 24.5C20.5 27 17.2 23.5 16 18.5Z"
+                fill="#60a5fa" />
+              <circle cx="9.8" cy="11.8" r="1.4" fill="#fde047" />
+              <circle cx="22.2" cy="11.8" r="1.4" fill="#fde047" />
+              <ellipse cx="16" cy="17.5" rx="1.4" ry="5.5" fill="#e2e8f0" />
+              <path d="M15.2 12.2C14.2 9.5 13 8.2 11.8 8" stroke="#e2e8f0" stroke-width="1.3" stroke-linecap="round" />
+              <path d="M16.8 12.2C17.8 9.5 19 8.2 20.2 8" stroke="#e2e8f0" stroke-width="1.3" stroke-linecap="round" />
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Rakesh Malik · <a href="https://github.com/rakeshmalik91" target="_blank"
+          rel="noopener noreferrer">github.com/rakeshmalik91</a></span>
+      <div class="footer-socials" aria-label="Footer social links">
+        <a href="https://www.instagram.com/rakeshmalik.blog/" title="Instagram" aria-label="Instagram" target="_blank"
+          rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077" />
+          </svg>
+        </a>
+        <a href="https://github.com/rakeshmalik91" title="GitHub" aria-label="GitHub" target="_blank"
+          rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/rakesh-malik-120bb140/" title="LinkedIn" aria-label="LinkedIn"
+          target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@RakeshMalik" title="YouTube" aria-label="YouTube" target="_blank"
+          rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+        </a>
+        <a href="https://www.paypal.me/rakeshmalik91" title="PayPal" aria-label="PayPal" target="_blank"
+          rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z" />
+          </svg>
+        </a>
+        <a href="https://play.google.com/store/apps/dev?id=5012843392143555659" title="Google Play"
+          aria-label="Google Play" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z" />
+          </svg>
+        </a>
+        <a href="https://store.steampowered.com/search/?developer=Rakesh%20Malik" title="Steam" aria-label="Steam"
+          target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z" />
+          </svg>
+        </a>
+        <a href="https://www.shutterstock.com/g/rakeshmalik_photos" title="Shutterstock" aria-label="Shutterstock"
+          target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M9.95 7.26L9.00 7.74L8.05 9.00L8.05 10.74L8.37 11.37L10.11 12.47L13.26 12.95L14.05 13.58L14.21 14.21L14.05 14.68L12.95 15.47L10.58 15.32L9.95 14.84L9.47 13.89L7.89 13.89L7.89 14.68L8.68 15.95L10.11 16.74L13.89 16.74L14.84 16.26L15.79 15.00L15.95 13.89L15.47 12.47L14.05 11.53L10.26 10.74L9.79 10.26L9.79 9.32L10.89 8.53L12.63 8.53L13.42 8.84L14.21 10.11L15.63 10.11L15.63 9.00L14.84 7.89L13.58 7.26ZM8.37 5.37L8.53 5.68L15.32 5.68L14.84 4.89L12.95 4.11L10.74 4.11L8.84 4.89ZM8.37 18.32L8.37 18.63L9.16 19.26L10.89 19.89L13.42 19.74L15.32 18.63L15.32 18.32ZM9.00 2.53L14.68 2.53L12.00 1.89L10.26 2.05ZM9.00 21.47L10.42 21.95L13.26 21.95L14.68 21.47Z" />
+          </svg>
+        </a>
+        <a href="mailto:rakeshmalik91@example.com" title="Email" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5zm2.4.5 6.6 4.9 6.6-4.9z" />
+          </svg>
+        </a>
       </div>
-      <div class="grid">
-        <article class="card">
-          <div class="card-head">
-            <img src="assets/pick-icon.png" alt="RawSuite: Pick">
-            <div>
-              <h3>RawSuite: Pick</h3>
-              <div class="card-sub">Rust · wgpu · RAW Photo Culler</div>
-            </div>
-          </div>
-          <p>Ultra-fast, multi-tab GPU-accelerated RAW &amp; photo culler for 25,000+ files with seek-based embedded preview extraction, AI burst grouping, and safe Recycle-Bin-only trash.</p>
-          <div class="actions">
-            <a class="btn primary" href="https://rakeshmalik91.github.io/rawsuite-pick/">Project Page</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-pick/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-pick" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
+    </footer>
+  </div>
+  <canvas id="bird-sky" aria-hidden="true"></canvas>
+  <canvas id="butterfly-garden" aria-hidden="true"></canvas>
 
-        <article class="card">
-          <div class="card-head">
-            <img src="assets/develop-icon.png" alt="RawSuite: Develop">
-            <div>
-              <h3>RawSuite: Develop</h3>
-              <div class="card-sub">Rust · wgpu · Local AI Editor</div>
-            </div>
-          </div>
-          <p>Non-destructive, scene-referred RAW photo editor with <code>wgpu</code> compute shaders, layers, local ONNX AI denoise/sharpen/masking, AgX/Sigmoid tone mapping, and a headless CLI.</p>
-          <div class="actions">
-            <a class="btn primary" href="https://rakeshmalik91.github.io/rawsuite-develop/">Project Page</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-develop/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-develop" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <img src="assets/starstacker-icon.png" alt="RawSuite: StarStacker">
-            <div>
-              <h3>RawSuite: StarStacker</h3>
-              <div class="card-sub">Rust · In-Process RAW · CLI &amp; GUI</div>
-            </div>
-          </div>
-          <p>Combine RAW or raster sequences into star trails with in-process RAW decoding, ground/star stabilization, brightness filtering, and MP4 trail video export.</p>
-          <div class="actions">
-            <a class="btn primary" href="https://rakeshmalik91.github.io/rawsuite-starstacker/">Project Page</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-starstacker/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/rawsuite-starstacker" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
+  <div class="game-ui" id="game-ui" aria-hidden="true">
+    <div class="game-flash" id="game-flash"></div>
+    <div class="game-hud">
+      <div class="game-hud-group">
+        <button class="game-pill" id="game-exit" type="button">← Exit</button>
+        <div class="game-pill" id="game-score">Score: 0</div>
+        <div class="game-pill" id="game-day-night" aria-live="polite"></div>
+        <div class="game-pill" id="game-seen">0 / 0 Species</div>
       </div>
-    </section>
-
-    <!-- Utilities -->
-    <section class="group" id="utilities">
-      <div class="group-head">
-        <h2><span class="group-dot amber"></span>Utilities</h2>
-        <p class="group-desc">Desktop and web tools for downloads, local file sharing, finance, and travel</p>
+      <div class="game-hud-group">
+        <button class="game-pill" id="game-zoom-out" type="button" aria-label="Zoom out">−</button>
+        <div class="game-pill" id="game-zoom-pill">🔭 2.2×</div>
+        <button class="game-pill" id="game-zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button class="game-pill" id="game-list-btn" type="button">📋 Checklist</button>
+        <button class="game-pill" id="game-mute-btn" type="button" aria-label="Toggle sound">🔊</button>
       </div>
-      <div class="grid">
-        <article class="card amber">
-          <div class="card-head">
-            <img src="assets/myidm-icon.png" alt="myIDM">
-            <div>
-              <h3>myIDM</h3>
-              <div class="card-sub">Python · PySide6 · Download Manager</div>
-            </div>
-          </div>
-          <p>High-speed download manager with segmented HTTP, BitTorrent, <code>yt-dlp</code> video downloads, browser extension interception, antivirus scanning, and Tor/VPN kill switch privacy.</p>
-          <div class="actions">
-            <a class="btn primary amber" href="https://rakeshmalik91.github.io/my-idm/">Project Page</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/my-idm/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/my-idm" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article class="card amber">
-          <div class="card-head">
-            <img src="assets/myftp-icon.png" alt="myFTP">
-            <div>
-              <h3>myFTP</h3>
-              <div class="card-sub">Python · PySide6 · HTTP File Server</div>
-            </div>
-          </div>
-          <p>Serve any local folder over HTTP with in-browser previews for videos, camera RAWs, PDFs, music, and code—plus uploads and a cross-platform system tray app.</p>
-          <div class="actions">
-            <a class="btn primary amber" href="https://rakeshmalik91.github.io/my-ftp/">Project Page</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/my-ftp/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/my-ftp" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article class="card amber">
-          <div class="card-head">
-            <img src="assets/spendbuddy-icon.svg" alt="SpendBuddy">
-            <div>
-              <h3>SpendBuddy</h3>
-              <div class="card-sub">Web &amp; Android · Finance Tracker</div>
-            </div>
-          </div>
-          <p>Offline-first personal finance tracker with AES-GCM end-to-end encryption, serverless Firebase sync, refund linking, balance tracking, and SMS/email automation.</p>
-          <div class="actions">
-            <a class="btn primary amber" href="https://rakeshmalik91.github.io/spendbuddy/">Project Page</a>
-            <a class="btn" href="https://spendbuddy.web.app/" target="_blank" rel="noopener noreferrer">Live App ↗</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/spendbuddy" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article class="card amber">
-          <div class="card-head">
-            <img src="assets/bagbuddy-icon.svg" alt="BagBuddy">
-            <div>
-              <h3>BagBuddy</h3>
-              <div class="card-sub">React · TypeScript · Luggage Balancer</div>
-            </div>
-          </div>
-          <p>Drag items and nested pouches into your bags to track every bag's total weight, extras, and limits with offline weight lookup and optional cloud sync.</p>
-          <div class="actions">
-            <a class="btn primary amber" href="https://rakeshmalik91.github.io/bagbuddy/">Project Page</a>
-            <a class="btn" href="https://bag-buddy-f0896.web.app/" target="_blank" rel="noopener noreferrer">Live App ↗</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/bagbuddy" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- More Apps -->
-    <section class="group" id="insect-id">
-      <div class="group-head">
-        <h2><span class="group-dot teal"></span>More Apps</h2>
-        <p class="group-desc">Standalone apps and legacy releases</p>
-      </div>
-      <div class="grid">
-        <article class="card teal">
-          <div class="card-head">
-            <img src="assets/insect-id-icon.png" alt="InsectID">
-            <div>
-              <h3>InsectID</h3>
-              <div class="card-sub">Android &amp; PyTorch · Deep Learning</div>
-            </div>
-          </div>
-          <p>Open-source Android app and ML pipeline for offline AI identification of Indian butterflies, moths, dragonflies, damselflies, and cicadas—trained on 378k+ images across 4,767 species.</p>
-          <div class="actions">
-            <a class="btn primary teal" href="https://rakeshmalik91.github.io/insect-id/">Project Page</a>
-            <a class="btn" href="https://play.google.com/store/apps/details?id=com.rakeshmalik.insectid" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/insect-id" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <img src="https://shared.akamai.steamstatic.com/community_assets/images/apps/371790/d1cddfe29ca99ebb330c7d14ce18447b64f1d7d4.jpg" alt="Ramayana">
-            <div>
-              <h3>Ramayana</h3>
-              <div class="card-sub">RTS Game · Steam</div>
-            </div>
-            <span class="card-tag">Legacy</span>
-          </div>
-          <p>Real-time strategy game inspired by the Indian epic, originally released on Steam.</p>
-          <div class="actions">
-            <a class="btn" href="https://store.steampowered.com/app/371790/Ramayana/" target="_blank" rel="noopener noreferrer">Steam Store ↗</a>
-            <a class="btn" href="https://github.com/rakeshmalik91/ramayana-rts" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>Rakesh Malik · <a href="https://github.com/rakeshmalik91" target="_blank" rel="noopener noreferrer">github.com/rakeshmalik91</a></span>
-    <div class="footer-socials" aria-label="Footer social links">
-      <a href="https://www.instagram.com/rakeshmalik.blog/" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
-      </a>
-      <a href="https://github.com/rakeshmalik91" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-      </a>
-      <a href="https://www.linkedin.com/in/rakesh-malik-120bb140/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      </a>
-      <a href="https://www.youtube.com/@RakeshMalik" title="YouTube" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-      </a>
-      <a href="https://www.paypal.me/rakeshmalik91" title="PayPal" aria-label="PayPal" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg>
-      </a>
-      <a href="https://play.google.com/store/apps/dev?id=5012843392143555659" title="Google Play" aria-label="Google Play" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
-      </a>
-      <a href="https://store.steampowered.com/search/?developer=Rakesh%20Malik" title="Steam" aria-label="Steam" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
-      </a>
-      <a href="https://www.shutterstock.com/g/rakeshmalik_photos" title="Shutterstock" aria-label="Shutterstock" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.95 7.26L9.00 7.74L8.05 9.00L8.05 10.74L8.37 11.37L10.11 12.47L13.26 12.95L14.05 13.58L14.21 14.21L14.05 14.68L12.95 15.47L10.58 15.32L9.95 14.84L9.47 13.89L7.89 13.89L7.89 14.68L8.68 15.95L10.11 16.74L13.89 16.74L14.84 16.26L15.79 15.00L15.95 13.89L15.47 12.47L14.05 11.53L10.26 10.74L9.79 10.26L9.79 9.32L10.89 8.53L12.63 8.53L13.42 8.84L14.21 10.11L15.63 10.11L15.63 9.00L14.84 7.89L13.58 7.26ZM8.37 5.37L8.53 5.68L15.32 5.68L14.84 4.89L12.95 4.11L10.74 4.11L8.84 4.89ZM8.37 18.32L8.37 18.63L9.16 19.26L10.89 19.89L13.42 19.74L15.32 18.63L15.32 18.32ZM9.00 2.53L14.68 2.53L12.00 1.89L10.26 2.05ZM9.00 21.47L10.42 21.95L13.26 21.95L14.68 21.47Z"/></svg>
-      </a>
-      <a href="mailto:rakeshmalik91@example.com" title="Email" aria-label="Email">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5zm2.4.5 6.6 4.9 6.6-4.9z"/></svg>
-      </a>
     </div>
-  </footer>
-</div>
+    <div class="game-hint" id="game-hint">Tap or click birds to photograph &amp; log them</div>
+    <div class="game-modal-backdrop" id="game-modal">
+      <div class="game-modal">
+        <div class="game-modal-head">
+          <h2>Field Checklist</h2>
+          <button class="game-close-btn" id="game-close-modal" type="button" aria-label="Close">×</button>
+        </div>
+        <div class="game-modal-controls">
+          <input class="game-search" id="game-search" type="search" placeholder="Search species or family…">
+          <button class="game-filter-btn active" id="game-spotted-filter" type="button">Spotted only</button>
+        </div>
+        <div class="game-species-grid" id="game-species-grid"></div>
+        <div class="game-modal-foot">
+          <span id="game-modal-summary">0 species discovered</span>
+          <button class="game-reset-btn" id="game-reset-btn" type="button">Reset log</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="butterfly-ui" id="butterfly-ui" aria-hidden="true">
+    <div id="butterfly-hud">
+      <div id="butterfly-left">
+        <button id="butterfly-exit" type="button" class="butterfly-pill">← Exit</button>
+        <div class="butterfly-pill"><span class="butterfly-label">SCORE</span><span id="butterfly-score">0</span></div>
+        <div id="butterfly-combo" class="butterfly-pill">x1</div>
+      </div>
+      <div id="butterfly-right">
+        <div class="butterfly-pill"><span class="butterfly-label">BEST</span><span id="butterfly-best">0</span></div>
+        <button id="butterfly-mute" type="button">SOUND ON</button>
+      </div>
+    </div>
+    <div id="butterfly-hint">Tap a flower to call butterflies closer · tap a butterfly to catch it</div>
+    <div id="butterfly-toast"></div>
+    <div id="butterfly-start" class="butterfly-overlay">
+      <div class="butterfly-card">
+        <div class="butterfly-logo">Butterfly Garden</div>
+        <p class="butterfly-tag">A tiny sunny game about chasing flutter.</p>
+        <div class="butterfly-how">
+          <div><b>Tap a flower</b> to call butterflies closer.</div>
+          <div><b>Tap a butterfly</b> to catch it before it drifts off.</div>
+          <div><b>Chain catches</b> to build a combo multiplier.</div>
+        </div>
+        <button id="butterfly-startBtn" type="button">Start catching</button>
+        <div class="butterfly-best">Best: <span id="butterfly-bestStart">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="campfire-ui" id="campfire-ui" aria-hidden="true">
+    <iframe class="campfire-frame" id="campfire-frame" title="Campfire" src="about:blank"></iframe>
+    <button class="campfire-back" id="campfire-back" type="button">← Back</button>
+  </div>
+
+  <script>
+    (() => {
+      const startLink = document.getElementById('start-campfire');
+      const campfireUi = document.getElementById('campfire-ui');
+      const campfireFrame = document.getElementById('campfire-frame');
+      const backButton = document.getElementById('campfire-back');
+
+      function enterCampfire(origin) {
+        campfireUi.style.transformOrigin = origin
+          ? `${origin.x}px ${origin.y}px`
+          : '42px calc(100% - 46px)';
+        document.body.classList.add('campfire-active');
+        campfireUi.setAttribute('aria-hidden', 'false');
+        campfireFrame.src = startLink.href;
+        backButton.focus();
+      }
+
+      function exitCampfire() {
+        document.body.classList.remove('campfire-active');
+        campfireUi.setAttribute('aria-hidden', 'true');
+        campfireFrame.src = 'about:blank';
+        startLink.focus();
+      }
+
+      startLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        enterCampfire();
+      });
+      document.addEventListener('open-campfire', (event) => enterCampfire(event.detail));
+      backButton.addEventListener('click', exitCampfire);
+    })();
+  </script>
+
+  <script src="assets/birds.js"></script>
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('bird-sky');
+      if (!canvas || !window.BirdCatalog) return;
+      const { load, drawBackground, getCampfirePosition, drawFlyingBird, drawSceneBird, spawnSkyGroup, spawnGroundGroup, stepFlyingBird, drawBinoculars: renderBinoculars, rand } = window.BirdCatalog;
+      const ctx = canvas.getContext('2d');
+
+      const startBtn = document.getElementById('start-birdgame');
+      const gameUi = document.getElementById('game-ui');
+      const exitBtn = document.getElementById('game-exit');
+      const scoreEl = document.getElementById('game-score');
+      const dayNightEl = document.getElementById('game-day-night');
+      const seenEl = document.getElementById('game-seen');
+      const zoomOutBtn = document.getElementById('game-zoom-out');
+      const zoomInBtn = document.getElementById('game-zoom-in');
+      const zoomPill = document.getElementById('game-zoom-pill');
+      const listBtn = document.getElementById('game-list-btn');
+      const muteBtn = document.getElementById('game-mute-btn');
+      const hintEl = document.getElementById('game-hint');
+      const flashEl = document.getElementById('game-flash');
+      const modal = document.getElementById('game-modal');
+      const closeModal = document.getElementById('game-close-modal');
+      const searchInput = document.getElementById('game-search');
+      const spottedFilter = document.getElementById('game-spotted-filter');
+      const speciesGrid = document.getElementById('game-species-grid');
+      const modalSummary = document.getElementById('game-modal-summary');
+      const resetBtn = document.getElementById('game-reset-btn');
+
+      let W = 0, H = 0, dpr = 1;
+      const pointer = { x: 0, y: 0 };
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = Math.max(1, Math.round(rect.width || document.documentElement.clientWidth || window.innerWidth));
+        H = Math.max(1, Math.round(rect.height || document.documentElement.clientHeight || window.innerHeight));
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pointer.x = Math.min(Math.max(pointer.x || W / 2, 0), W);
+        pointer.y = Math.min(Math.max(pointer.y || H / 2, 0), H);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', resize);
+
+      const STORAGE_KEY = 'morning-birdwatch-log-v2';
+      let state = { score: 0, counts: {} };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && typeof saved.score === 'number' && saved.counts) state = saved;
+      } catch {}
+      const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} };
+
+      let gameActive = false;
+      let isNight = Math.random() < 0.5;
+      let binoZoom = 2.2;
+      let spottedOnly = true;
+      let muted = false;
+      let hintHidden = false;
+      let audioCtx = null;
+
+      function updateDayNight() {
+        dayNightEl.textContent = isNight ? '🌙 Night' : '☀️ Day';
+      }
+      updateDayNight();
+
+      function updateHud() {
+        const seen = Object.keys(state.counts).length;
+        scoreEl.textContent = `Score: ${state.score}`;
+        seenEl.textContent = allSpecies.length ? `${seen} / ${allSpecies.length} Species` : 'Loading…';
+      }
+      function updateZoomPill() { zoomPill.textContent = `🔭 ${binoZoom.toFixed(1)}×`; }
+      function setZoom(next) {
+        binoZoom = Math.min(4.0, Math.max(1.5, Math.round(next * 10) / 10));
+        updateZoomPill();
+      }
+
+      function enterGame() {
+        gameActive = true;
+        document.body.classList.add('game-active');
+        document.getElementById('butterfly-garden').style.display = 'none';
+        gameUi.setAttribute('aria-hidden', 'false');
+        pointer.x = W / 2;
+        pointer.y = H / 2;
+        updateHud();
+        updateZoomPill();
+      }
+      function exitGame() {
+        gameActive = false;
+        modal.classList.remove('open');
+        document.body.classList.remove('game-active');
+        document.getElementById('butterfly-garden').style.display = '';
+        gameUi.setAttribute('aria-hidden', 'true');
+      }
+
+      if (startBtn) {
+        startBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          enterGame();
+        });
+      }
+      exitBtn.addEventListener('click', exitGame);
+      zoomOutBtn.addEventListener('click', () => setZoom(binoZoom - 0.3));
+      zoomInBtn.addEventListener('click', () => setZoom(binoZoom + 0.3));
+      muteBtn.addEventListener('click', () => {
+        muted = !muted;
+        muteBtn.textContent = muted ? '🔇' : '🔊';
+      });
+      listBtn.addEventListener('click', () => { renderChecklist(); modal.classList.add('open'); });
+      closeModal.addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      searchInput.addEventListener('input', renderChecklist);
+      spottedFilter.addEventListener('click', () => {
+        spottedOnly = !spottedOnly;
+        spottedFilter.classList.toggle('active', spottedOnly);
+        renderChecklist();
+      });
+      resetBtn.addEventListener('click', () => {
+        state = { score: 0, counts: {} };
+        saveState();
+        updateHud();
+        renderChecklist();
+      });
+
+      window.addEventListener('wheel', (e) => {
+        if (!gameActive || modal.classList.contains('open')) return;
+        e.preventDefault();
+        setZoom(binoZoom + (e.deltaY < 0 ? 0.2 : -0.2));
+      }, { passive: false });
+      window.addEventListener('keydown', (e) => {
+        if (!gameActive) return;
+        if (e.code === 'Space' && document.activeElement !== searchInput) {
+          e.preventDefault();
+          setZoom(2.2);
+        } else if (e.code === 'Escape') {
+          if (modal.classList.contains('open')) modal.classList.remove('open');
+          else exitGame();
+        }
+      });
+      document.addEventListener('gesturestart', (e) => { if (gameActive) e.preventDefault(); }, { passive: false });
+      canvas.addEventListener('touchstart', (e) => { if (gameActive && !modal.classList.contains('open')) e.preventDefault(); }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => { if (gameActive && !modal.classList.contains('open')) e.preventDefault(); }, { passive: false });
+
+      function ensureAudio() {
+        if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      }
+      function playChirp(sp) {
+        if (muted) return;
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const cOsc = audioCtx.createOscillator(), cGain = audioCtx.createGain();
+        cOsc.type = 'triangle';
+        cOsc.frequency.setValueAtTime(220, now);
+        cOsc.frequency.exponentialRampToValueAtTime(60, now + 0.045);
+        cGain.gain.setValueAtTime(0.09, now);
+        cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        cOsc.connect(cGain).connect(audioCtx.destination);
+        cOsc.start(now); cOsc.stop(now + 0.055);
+        const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const [f1, f2] = sp.chirp;
+        osc.frequency.setValueAtTime(f1, now + 0.05);
+        osc.frequency.exponentialRampToValueAtTime(f2, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(f1 * 1.08, now + 0.24);
+        gain.gain.setValueAtTime(0.001, now + 0.05);
+        gain.gain.linearRampToValueAtTime(0.08, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now + 0.05); osc.stop(now + 0.29);
+      }
+
+      function renderChecklist() {
+        const seen = Object.keys(state.counts).length;
+        const q = searchInput.value.trim().toLowerCase();
+        let list = allSpecies.filter((sp) => {
+          const count = state.counts[sp.id] || 0;
+          if (spottedOnly && !count) return false;
+          if (!q) return true;
+          return sp.name.toLowerCase().includes(q) || sp.family.toLowerCase().includes(q) || sp.latinName.toLowerCase().includes(q);
+        });
+        list.sort((a, b) => {
+          const ca = state.counts[a.id] || 0, cb = state.counts[b.id] || 0;
+          if ((ca > 0) !== (cb > 0)) return cb - ca;
+          return a.name.localeCompare(b.name);
+        });
+        const capped = list.slice(0, 120);
+        speciesGrid.innerHTML = '';
+        if (!capped.length) {
+          const note = document.createElement('div');
+          note.className = 'empty-note';
+          note.textContent = spottedOnly && seen === 0
+            ? 'No birds spotted yet — tap or click birds in the sky or along the water!'
+            : 'No matching species found.';
+          speciesGrid.appendChild(note);
+        } else {
+          for (const sp of capped) {
+            const count = state.counts[sp.id] || 0;
+            const card = document.createElement('div');
+            card.className = 'sp-card' + (count ? '' : ' unseen');
+            const sw = document.createElement('div');
+            sw.className = 'sp-swatch';
+            sw.style.background = count ? `linear-gradient(135deg, ${sp.body}, ${sp.wing})` : 'rgba(15,23,42,0.7)';
+            sw.textContent = count ? '🐦' : '?';
+            const meta = document.createElement('div');
+            meta.className = 'sp-meta';
+            const nm = document.createElement('div');
+            nm.className = 'sp-name';
+            nm.textContent = sp.name;
+            const sub = document.createElement('div');
+            sub.className = 'sp-sub';
+            sub.innerHTML = `<span class="rarity-${sp.rarity}">${sp.rarity}</span> · ${count ? `×${count}` : `${sp.points} pts`} · ${sp.family}`;
+            meta.append(nm, sub);
+            card.append(sw, meta);
+            speciesGrid.appendChild(card);
+          }
+        }
+        const extra = list.length > capped.length ? ` (showing first ${capped.length} of ${list.length})` : '';
+        modalSummary.textContent = `${seen} / ${allSpecies.length} species discovered${extra}`;
+      }
+
+      const clouds = Array.from({ length: 7 }, () => ({
+        x: Math.random() * 1600,
+        y: rand(40, 260),
+        w: rand(120, 240),
+        h: rand(34, 62),
+        speed: rand(8, 22),
+        alpha: rand(0.18, 0.36),
+      }));
+      const rocks = [
+        { fx: 0.14, rx: 32, ry: 13 },
+        { fx: 0.36, rx: 26, ry: 11 },
+        { fx: 0.62, rx: 34, ry: 14 },
+        { fx: 0.85, rx: 28, ry: 12 },
+      ];
+
+      let allSpecies = [];
+      let skyList = [];
+      let groundList = [];
+      const birds = [];
+      const groundBirds = [];
+      const popups = [];
+
+      const spawnGroup = (initial = false) => spawnSkyGroup(skyList, birds, W, H, initial);
+      const spawnGround = (initial = false) => spawnGroundGroup(groundList, groundBirds, rocks, W, H, initial);
+
+      function isCampfireAt(x, y) {
+        const fire = getCampfirePosition(W, H);
+        const hitScale = Math.max(fire.scale, 0.7);
+        return Math.hypot((x - fire.x) / (22 * hitScale), (y - (fire.y - 13 * fire.scale)) / (30 * hitScale)) <= 1;
+      }
+
+      function populateInitialBirds() {
+        for (let i = 0; i < (isNight ? 2 : 3); i++) spawnGroup(true);
+        for (let i = 0; i < (isNight ? 2 : 3); i++) spawnGround(true);
+      }
+      function setNightMode(night) {
+        isNight = night;
+        updateDayNight();
+        if (!allSpecies.length) return;
+        skyList = allSpecies.filter((sp) => sp.habitat === 'sky' && sp.nocturnal === isNight);
+        groundList = allSpecies.filter((sp) => sp.habitat !== 'sky' && sp.nocturnal === isNight);
+        birds.length = 0;
+        groundBirds.length = 0;
+        popups.length = 0;
+        populateInitialBirds();
+      }
+      window.setInterval(() => setNightMode(!isNight), 10 * 60 * 1000);
+
+      function drawWorld(t) {
+        drawBackground(ctx, W, H, t, clouds, rocks, isNight);
+        for (const b of birds) {
+          if (b.delay > 0) continue;
+          drawFlyingBird(ctx, b, t);
+        }
+        for (const b of groundBirds) drawSceneBird(ctx, b, t);
+      }
+
+      function drawBinoculars(t) {
+        if (!gameActive) return;
+        renderBinoculars(ctx, W, H, pointer, binoZoom, t, drawWorld);
+      }
+
+      function findBirdAt(x, y, pad = 16) {
+        let best = null, bestDist = Infinity;
+        for (const b of birds) {
+          if (b.delay > 0 || b.captured) continue;
+          const dist = Math.hypot(x - b.x, y - b.y);
+          if (dist <= b.sp.hitR * b.scale + pad && dist < bestDist) { best = b; bestDist = dist; }
+        }
+        for (const b of groundBirds) {
+          if (b.captured) continue;
+          const offsetY = (b.sp.habitat === 'swimmer' || b.sp.habitat === 'water-peek' || b.sp.habitat === 'tree-peek')
+            ? 10 * b.scale : (b.sp.legLen + 10) * b.scale * 0.65;
+          const dist = Math.hypot(x - b.x, y - (b.y - offsetY));
+          if (dist <= b.sp.hitR * b.scale + pad && dist < bestDist) { best = b; bestDist = dist; }
+        }
+        return best;
+      }
+
+      function trySpot(x, y) {
+        if (!gameActive || modal.classList.contains('open')) return;
+        ensureAudio();
+        if (!hintHidden) { hintHidden = true; hintEl.style.opacity = '0'; }
+        const best = findBirdAt(x, y, 16);
+        if (!best) return;
+        best.captured = true;
+        const isNew = !state.counts[best.sp.id];
+        const gained = best.sp.points + (isNew ? Math.round(best.sp.points * 0.5) : 0);
+        state.score += gained;
+        state.counts[best.sp.id] = (state.counts[best.sp.id] || 0) + 1;
+        saveState();
+        updateHud();
+        playChirp(best.sp);
+        flashEl.style.opacity = '0.55';
+        requestAnimationFrame(() => setTimeout(() => { flashEl.style.opacity = '0'; }, 40));
+        popups.push({
+          x: best.x, y: best.y - 18,
+          text: `${best.sp.name} +${gained}`,
+          sub: isNew ? `★ New! ${best.sp.family}` : `${best.sp.rarity} · ${best.sp.family}`,
+          color: isNew ? '#fde047' : '#e2e8f0',
+          life: 1.7,
+        });
+      }
+
+      // Clicking any bird on the home page activates Morning Birdwatch in place
+      document.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        if (gameActive) return;
+        if (document.body.classList.contains('butterfly-active')) return;
+        if (e.target.closest('a, button, input, .card, .blog-card')) return;
+        const pt = getCanvasPoint(e);
+        if (isNight && isCampfireAt(pt.x, pt.y)) {
+          e.preventDefault();
+          document.dispatchEvent(new CustomEvent('open-campfire', { detail: getCampfirePosition(W, H) }));
+          return;
+        }
+        const hit = findBirdAt(pt.x, pt.y, 12);
+        if (!hit) return;
+        e.preventDefault();
+        enterGame();
+        pointer.x = hit.x;
+        pointer.y = hit.y;
+        trySpot(hit.x, hit.y);
+      });
+      document.addEventListener('pointermove', (e) => {
+        const pt = getCanvasPoint(e);
+        const targetIsInteractive = e.target.closest('a, button, input, .card, .blog-card');
+        const sceneActive = document.body.classList.contains('campfire-active') || document.body.classList.contains('butterfly-active');
+        document.body.classList.toggle('campfire-hover', isNight && !gameActive && !sceneActive && !targetIsInteractive && isCampfireAt(pt.x, pt.y));
+      });
+
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: Math.min(Math.max(e.clientX - rect.left, 0), W), y: Math.min(Math.max(e.clientY - rect.top, 0), H) };
+      }
+      let activeTouchId = null, lastTouch = null, touchMoved = false;
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!gameActive || modal.classList.contains('open')) return;
+        const pt = getCanvasPoint(e);
+        if (e.pointerType === 'touch') {
+          if (activeTouchId !== null) return;
+          activeTouchId = e.pointerId; lastTouch = pt; touchMoved = false;
+          canvas.setPointerCapture?.(e.pointerId);
+          return;
+        }
+        pointer.x = pt.x; pointer.y = pt.y;
+        trySpot(pt.x, pt.y);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!gameActive || modal.classList.contains('open')) return;
+        const pt = getCanvasPoint(e);
+        if (e.pointerType === 'touch') {
+          if (e.pointerId !== activeTouchId || !lastTouch) return;
+          const dx = pt.x - lastTouch.x, dy = pt.y - lastTouch.y;
+          if (Math.hypot(dx, dy) > 4) touchMoved = true;
+          pointer.x = Math.min(Math.max(pointer.x + dx, 0), W);
+          pointer.y = Math.min(Math.max(pointer.y + dy, 0), H);
+          lastTouch = pt;
+          return;
+        }
+        pointer.x = pt.x; pointer.y = pt.y;
+      });
+      function endTouch(e) {
+        if (!gameActive || e.pointerType !== 'touch' || e.pointerId !== activeTouchId) return;
+        const pt = getCanvasPoint(e);
+        if (!touchMoved) { pointer.x = pt.x; pointer.y = pt.y; trySpot(pt.x, pt.y); }
+        else { trySpot(pointer.x, pointer.y); }
+        activeTouchId = null; lastTouch = null; touchMoved = false;
+      }
+      canvas.addEventListener('pointerup', endTouch);
+      canvas.addEventListener('pointercancel', endTouch);
+
+      load('assets/bird-species.json').then((all) => {
+        allSpecies = all;
+        updateHud();
+        setNightMode(isNight);
+      });
+
+      if (reducedMotion) return;
+      let last = performance.now();
+      let nextSpawn = rand(isNight ? 2.8 : 1.4, isNight ? 6 : 3.0);
+      let nextGroundSpawn = rand(isNight ? 5 : 2.5, isNight ? 9 : 4.5);
+      let elapsed = 0;
+
+      function frame(now) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        elapsed += dt;
+
+        for (const c of clouds) {
+          c.x += c.speed * dt;
+          if (c.x - c.w > W) c.x = -c.w;
+        }
+
+        nextSpawn -= dt;
+        if (nextSpawn <= 0 && birds.length < 64) {
+          spawnGroup(false);
+          nextSpawn = rand(isNight ? 3.6 : 1.8, isNight ? 8 : 4.0);
+        }
+        for (let i = birds.length - 1; i >= 0; i--) {
+          const b = birds[i];
+          if (b.delay > 0) { b.delay -= dt; continue; }
+          stepFlyingBird(b, dt, elapsed);
+          if (b.captured) b.captureAlpha = Math.max(0, b.captureAlpha - dt * 1.4);
+          const offX = b.murm ? b.murm.cx : b.x;
+          if ((b.dir === 1 && offX > W + 190) || (b.dir === -1 && offX < -190) || b.captureAlpha <= 0) {
+            birds.splice(i, 1);
+          }
+        }
+
+        nextGroundSpawn -= dt;
+        if (nextGroundSpawn <= 0 && groundBirds.length < 10) {
+          spawnGround(false);
+          nextGroundSpawn = rand(isNight ? 4.8 : 2.4, isNight ? 9 : 4.5);
+        }
+        for (let i = groundBirds.length - 1; i >= 0; i--) {
+          const b = groundBirds[i];
+          const isStatic = b.sp.habitat === 'rock' || b.sp.habitat === 'water-peek' || b.sp.habitat === 'tree-peek';
+          if (b.sp.habitat === 'rock') {
+            b.x = W * rocks[b.rockIdx].fx;
+            b.y = H * 0.905 - rocks[b.rockIdx].ry * 0.7;
+            b.life -= dt;
+          } else if (b.sp.habitat === 'water-peek' || b.sp.habitat === 'tree-peek') {
+            b.life -= dt;
+            b.peekProgress = 1 - Math.max(0, b.life / b.duration);
+          } else {
+            b.x += b.dir * b.speed * dt;
+          }
+          if (b.captured) b.captureAlpha = Math.max(0, b.captureAlpha - dt * 1.4);
+          if ((!isStatic && ((b.dir === 1 && b.x > W + 90) || (b.dir === -1 && b.x < -90))) || b.life <= 0 || b.captureAlpha <= 0) {
+            groundBirds.splice(i, 1);
+          }
+        }
+
+        drawWorld(elapsed);
+        drawBinoculars(elapsed);
+
+        if (gameActive) {
+          for (let i = popups.length - 1; i >= 0; i--) {
+            const p = popups[i];
+            p.life -= dt; p.y -= 28 * dt;
+            if (p.life <= 0) { popups.splice(i, 1); continue; }
+            const a = Math.min(1, p.life / 0.5);
+            ctx.save();
+            ctx.globalAlpha = a;
+            ctx.textAlign = 'center';
+            ctx.font = '700 15px ui-rounded, "Segoe UI", system-ui, sans-serif';
+            ctx.shadowColor = 'rgba(0,0,0,0.65)';
+            ctx.shadowBlur = 8;
+            ctx.fillStyle = p.color;
+            ctx.fillText(p.text, p.x, p.y);
+            ctx.font = '600 12px ui-rounded, "Segoe UI", system-ui, sans-serif';
+            ctx.fillStyle = '#fef3c7';
+            ctx.fillText(p.sub, p.x, p.y + 16);
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('butterfly-garden');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      const startBtn = document.getElementById('start-butterflygame');
+      const butterflyUi = document.getElementById('butterfly-ui');
+      const hud = document.getElementById('butterfly-hud');
+      const exitBtn = document.getElementById('butterfly-exit');
+      const scoreEl = document.getElementById('butterfly-score');
+      const bestEl = document.getElementById('butterfly-best');
+      const bestStartEl = document.getElementById('butterfly-bestStart');
+      const comboEl = document.getElementById('butterfly-combo');
+      const toastEl = document.getElementById('butterfly-toast');
+      const hintEl = document.getElementById('butterfly-hint');
+      const startOverlay = document.getElementById('butterfly-start');
+      const overlayStartBtn = document.getElementById('butterfly-startBtn');
+      const muteBtn = document.getElementById('butterfly-mute');
+
+      const SPECIES = [
+        { name: 'Meadow White', unlock: 0, colors: ['#ffffff', '#f2e2c6'], accent: '#f6d98b', body: '#5b4636', base: 10, size: [13, 18], flap: [8, 11] },
+        { name: 'Blue Spot', unlock: 50, colors: ['#8ed0ff', '#3f7fd1'], accent: '#ffe28a', body: '#2b3a55', base: 15, size: [14, 20], flap: [9, 12] },
+        { name: 'Monarch', unlock: 150, colors: ['#ffb347', '#e8622c'], accent: '#fff1c9', body: '#3a2418', base: 20, size: [16, 23], flap: [10, 14] },
+        { name: 'Emerald', unlock: 300, colors: ['#9df0c6', '#2fb98a'], accent: '#f8f0c0', body: '#1f4a3a', base: 25, size: [15, 22], flap: [9, 12] },
+        { name: 'Sunset', unlock: 500, colors: ['#ff9ad5', '#b06bff'], accent: '#ffe9a8', body: '#4a2b52', base: 30, size: [17, 24], flap: [8, 11] }
+      ];
+
+      const FLOWER_COLORS = [
+        ['#ff9ec4', '#ff6fa5'],
+        ['#ffe08a', '#ffc94d'],
+        ['#c3a8ff', '#9b7bf0'],
+        ['#fff6e5', '#f0d9b5'],
+        ['#ffb27a', '#f9834a'],
+        ['#8fe3d0', '#4cc7b0']
+      ];
+
+      const BEST_KEY = 'butterfly-garden-best';
+      let W = 0;
+      let H = 0;
+      let DPR = 1;
+      let flowers = [];
+      let clouds = [];
+      let grassBlades = [];
+      let butterflies = [];
+      let particles = [];
+      let floaters = [];
+      let state = 'title';
+      let score = 0;
+      let best = 0;
+      try { best = Number(localStorage.getItem(BEST_KEY)) || 0; } catch (e) { best = 0; }
+      let combo = 0;
+      let comboTimer = 0;
+      let elapsed = 0;
+      let spawnTimer = 1.5;
+      let unlockedCount = 1;
+      let call = null;
+      let migrationTimer = 0;
+      let migrationDone = false;
+      let muted = false;
+      let time = 0;
+      let toastTimer = 0;
+      let hintTimer = 0;
+      let actx = null;
+      let butterflyActive = false;
+
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = Math.round(W * DPR);
+        canvas.height = Math.round(H * DPR);
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        layoutFlowers();
+        makeGrass();
+        for (const b of butterflies) {
+          b.x = Math.max(10, Math.min(W - 10, b.x));
+          b.y = Math.max(10, Math.min(H - 10, b.y));
+        }
+      }
+
+      function layoutFlowers() {
+        const n = W < 640 ? 5 : 7;
+        flowers = [];
+        for (let i = 0; i < n; i++) {
+          const t = n === 1 ? 0.5 : i / (n - 1);
+          const f = {
+            nx: 0.12 + t * 0.76 + (Math.random() - 0.5) * 0.04,
+            ny: 0.78 + (i % 2) * 0.05 + (Math.random() - 0.5) * 0.025,
+            x: 0,
+            y: 0,
+            baseY: H * 0.97,
+            size: 20 + Math.random() * 12,
+            phase: Math.random() * Math.PI * 2,
+            colors: FLOWER_COLORS[i % FLOWER_COLORS.length]
+          };
+          f.x = f.nx * W;
+          f.y = f.ny * H;
+          flowers.push(f);
+        }
+      }
+
+      function makeGrass() {
+        grassBlades = [];
+        const n = Math.round(W / 14);
+        for (let i = 0; i < n; i++) {
+          grassBlades.push({
+            x: Math.random() * W,
+            y: H * (0.84 + Math.random() * 0.18),
+            h: 8 + Math.random() * 18,
+            lean: (Math.random() - 0.5) * 10,
+            c: Math.random() < 0.5 ? '#6ab95f' : '#7ec96d'
+          });
+        }
+      }
+
+      function init() {
+        best = Number(localStorage.getItem(BEST_KEY)) || 0;
+        bestEl.textContent = best;
+        bestStartEl.textContent = best;
+        resize();
+        clouds = [0, 1, 2, 3].map((i) => ({
+          cx: 0.1 + i * 0.25 + Math.random() * 0.05,
+          cy: 0.08 + Math.random() * 0.18,
+          s: 0.7 + Math.random() * 0.8,
+          v: 0.004 + Math.random() * 0.006
+        }));
+        spawnTimer = 4;
+        hintTimer = window.setTimeout(() => hintEl.classList.add('hide'), 9000);
+        requestAnimationFrame(frame);
+      }
+
+      function spawnButterfly() {
+        const sp = SPECIES[(Math.random() * unlockedCount) | 0];
+        const sizeVar = 0.85 + Math.random() * 0.35;
+        const b = {
+          x: W * (0.1 + Math.random() * 0.8),
+          y: -40 - Math.random() * H * 0.35,
+          vx: (Math.random() - 0.5) * 50,
+          vy: 30 + Math.random() * 50,
+          tx: 0,
+          ty: 0,
+          speed: 55 + Math.random() * 40,
+          size: (sp.size[0] + Math.random() * (sp.size[1] - sp.size[0])) * sizeVar,
+          species: sp,
+          phase: Math.random() * Math.PI * 2,
+          flap: sp.flap[0] + Math.random() * (sp.flap[1] - sp.flap[0]),
+          angle: Math.random() * Math.PI * 2,
+          state: 'fly',
+          life: 0,
+          alpha: 1,
+          attracted: false,
+          offX: undefined,
+          offY: undefined
+        };
+        pickTarget(b);
+        butterflies.push(b);
+      }
+
+      function pickTarget(b) {
+        if (Math.random() < 0.62) {
+          const f = flowers[(Math.random() * flowers.length) | 0];
+          b.tx = f.x + (Math.random() - 0.5) * f.size * 2.6;
+          b.ty = f.y - f.size * 0.5 + (Math.random() - 0.5) * 40;
+        } else {
+          b.tx = 60 + Math.random() * Math.max(1, W - 120);
+          b.ty = H * (0.12 + Math.random() * 0.55);
+        }
+      }
+
+      function multiplier() {
+        return 1 + Math.min(4, Math.floor(combo / 5));
+      }
+
+      function updateButterflies(dt) {
+        const attracting = call !== null;
+        for (let i = butterflies.length - 1; i >= 0; i--) {
+          const b = butterflies[i];
+          b.phase += b.flap * dt;
+
+          if (b.state === 'leaving') {
+            b.life -= dt;
+            b.alpha -= dt * 1.1;
+            if (b.alpha <= 0 || b.life <= 0) butterflies.splice(i, 1);
+            continue;
+          }
+
+          let tx;
+          let ty;
+          let speed;
+          if (attracting) {
+            if (b.offX === undefined) {
+              b.offX = (Math.random() - 0.5) * 90;
+              b.offY = (Math.random() - 0.5) * 70;
+            }
+            tx = call.x + b.offX;
+            ty = call.y + b.offY;
+            speed = 70;
+          } else {
+            if (b.attracted) {
+              b.attracted = false;
+              pickTarget(b);
+            }
+            const d = Math.hypot(b.tx - b.x, b.ty - b.y);
+            if (d < 30) pickTarget(b);
+            tx = b.tx;
+            ty = b.ty;
+            speed = b.speed;
+          }
+
+          const dx = tx - b.x;
+          const dy = ty - b.y;
+          const dist = Math.hypot(dx, dy) || 1;
+          const k = Math.min(1, 2.6 * dt);
+          b.vx += (dx / dist * speed - b.vx) * k;
+          b.vy += (dy / dist * speed - b.vy) * k;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.x += Math.sin(time * 1.8 + b.phase) * 10 * dt;
+          b.y += Math.cos(time * 1.4 + b.phase * 1.3) * 8 * dt;
+
+          const sp = Math.hypot(b.vx, b.vy);
+          if (sp > 25) {
+            const target = Math.atan2(b.vy, b.vx);
+            let diff = target - b.angle;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            b.angle += diff * Math.min(1, 8 * dt);
+          }
+        }
+      }
+
+      function updateParticles(dt) {
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= dt;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          if (p.type === 'ring') {
+            p.r += p.grow * dt;
+            continue;
+          }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          const drag = Math.exp(-p.drag * dt);
+          p.vx *= drag;
+          p.vy *= drag;
+        }
+      }
+
+      function updateFloaters(dt) {
+        for (let i = floaters.length - 1; i >= 0; i--) {
+          const f = floaters[i];
+          f.life -= dt;
+          f.y -= 34 * dt;
+          if (f.life <= 0) floaters.splice(i, 1);
+        }
+      }
+
+      function update(dt) {
+        time += dt;
+        for (const c of clouds) {
+          c.cx += c.v * dt;
+          if (c.cx > 1.2) c.cx = -0.2;
+        }
+        updateParticles(dt);
+        updateFloaters(dt);
+        updateButterflies(dt);
+
+        if (state === 'title') {
+          if (butterflyActive) {
+            spawnTimer -= dt;
+            if (spawnTimer <= 0 && butterflies.length < 4) {
+              spawnButterfly();
+              spawnTimer = 5 + Math.random() * 4;
+            }
+          } else {
+            spawnTimer -= dt;
+            if (spawnTimer <= 0 && butterflies.length < 1 && Math.random() < 0.05) {
+              spawnButterfly();
+            }
+            spawnTimer = 20 + Math.random() * 40;
+          }
+          return;
+        }
+        if (state !== 'playing') return;
+
+        elapsed += dt;
+        if (call) {
+          call.t -= dt;
+          if (call.t <= 0) call = null;
+        }
+        if (comboTimer > 0) {
+          comboTimer -= dt;
+          if (comboTimer <= 0) combo = 0;
+        }
+        if (migrationTimer > 0) migrationTimer -= dt;
+
+        if (!migrationDone && elapsed >= 45) {
+          migrationDone = true;
+          migrationTimer = 20;
+          toast('Migration!', 'double points for 20 seconds');
+          for (let i = 0; i < 6; i++) setTimeout(() => spawnButterfly(), i * 120);
+        }
+
+        spawnTimer -= dt;
+        const maxB = 8 + Math.min(8, Math.floor(elapsed / 40));
+        if (spawnTimer <= 0 && butterflies.length < maxB) {
+          spawnButterfly();
+          const baseInterval = Math.max(0.8, 2.4 - elapsed * 0.018);
+          spawnTimer = baseInterval * (0.75 + Math.random() * 0.6) * (migrationTimer > 0 ? 0.6 : 1);
+        }
+
+        updateHUD();
+      }
+
+      function updateHUD() {
+        scoreEl.textContent = score;
+        if (score > best) {
+          best = score;
+          try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
+        }
+        bestEl.textContent = best;
+        bestStartEl.textContent = best;
+        const m = multiplier();
+        if (combo >= 2) {
+          comboEl.textContent = m > 1 ? 'x' + m : 'combo ' + combo;
+          comboEl.classList.add('show');
+        } else {
+          comboEl.classList.remove('show');
+        }
+      }
+
+      function checkUnlocks() {
+        while (unlockedCount < SPECIES.length && score >= SPECIES[unlockedCount].unlock) {
+          unlockedCount++;
+          const sp = SPECIES[unlockedCount - 1];
+          toast('New species', sp.name);
+          [523, 659, 784].forEach((f, i) => setTimeout(() => blip(f, 0.18, 'triangle', 0.07), i * 110));
+        }
+      }
+
+      function burst(x, y, count, sp) {
+        const colors = [sp.colors[0], sp.colors[1], sp.accent, '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const speed = 60 + Math.random() * 220;
+          const life = 0.45 + Math.random() * 0.5;
+          particles.push({
+            type: 'dot',
+            x,
+            y,
+            vx: Math.cos(a) * speed,
+            vy: Math.sin(a) * speed,
+            life,
+            maxLife: life,
+            size: 1.5 + Math.random() * 3,
+            color: colors[(Math.random() * colors.length) | 0],
+            drag: 2.2
+          });
+        }
+        for (let i = 0; i < 2; i++) {
+          particles.push({
+            type: 'ring',
+            x,
+            y,
+            r: 6,
+            grow: 160 + Math.random() * 80,
+            life: 0.45,
+            maxLife: 0.45,
+            color: '#ffffff'
+          });
+        }
+      }
+
+      function sparkle(x, y) {
+        for (let i = 0; i < 6; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const speed = 30 + Math.random() * 90;
+          particles.push({
+            type: 'dot',
+            x,
+            y,
+            vx: Math.cos(a) * speed,
+            vy: Math.sin(a) * speed - 30,
+            life: 0.4,
+            maxLife: 0.4,
+            size: 1 + Math.random() * 2,
+            color: '#ffffff',
+            drag: 2
+          });
+        }
+      }
+
+      function addFloater(x, y, text, color) {
+        floaters.push({ x, y, text, color, size: 20, life: 0.9, maxLife: 0.9 });
+      }
+
+      function toast(text, sub) {
+        toastEl.textContent = sub ? text + ' \u00b7 ' + sub : text;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+      }
+
+      function catchButterfly(b, x, y) {
+        if (b.state !== 'fly') return;
+        b.state = 'leaving';
+        b.life = 1.1;
+        b.alpha = 1;
+        b.vx = (x - b.x) * 12 + (Math.random() - 0.5) * 140;
+        b.vy = (y - b.y) * 12 - 60 - Math.random() * 120;
+
+        const mult = multiplier();
+        const migration = migrationTimer > 0 ? 2 : 1;
+        const pts = Math.round(b.species.base * mult * migration);
+        score += pts;
+        combo++;
+        comboTimer = 2.2;
+        checkUnlocks();
+        addFloater(b.x, b.y - b.size * 0.8, '+' + pts, '#ffffff');
+        burst(b.x, b.y, 16, b.species);
+        blip(520, 0.14, 'triangle', 0.08, 950);
+        setTimeout(() => blip(840, 0.1, 'sine', 0.04, 1200), 60);
+        updateHUD();
+      }
+
+      function callFlower(f) {
+        ensureAudio();
+        call = { x: f.x, y: f.y - f.size * 0.5, t: 4 };
+        blip(660, 0.22, 'sine', 0.05, 950);
+        burst(f.x, f.y - f.size * 0.5, 18, { colors: f.colors, accent: '#ffffff' });
+      }
+
+      function onPointerDown(e) {
+        if (state !== 'playing') return;
+        const x = e.clientX;
+        const y = e.clientY;
+        let hit = null;
+        let bestD = Infinity;
+        for (const b of butterflies) {
+          if (b.state !== 'fly') continue;
+          const d = Math.hypot(b.x - x, b.y - y);
+          const r = b.size * 1.9 + 8;
+          if (d < r && d < bestD) {
+            bestD = d;
+            hit = b;
+          }
+        }
+        if (hit) {
+          catchButterfly(hit, x, y);
+          return;
+        }
+        let flower = null;
+        let flowerD = Infinity;
+        for (const f of flowers) {
+          const d = Math.hypot(f.x - x, f.y - y);
+          const r = f.size * 1.8 + 26;
+          if (d < r && d < flowerD) {
+            flowerD = d;
+            flower = f;
+          }
+        }
+        if (flower) {
+          callFlower(flower);
+          return;
+        }
+        sparkle(x, y);
+      }
+
+      function ensureAudio() {
+        if (!actx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) actx = new AC();
+        }
+        if (actx && actx.state === 'suspended') actx.resume();
+      }
+
+      function blip(freq, dur, type, gain, slideTo) {
+        if (muted || !actx) return;
+        try {
+          const t0 = actx.currentTime;
+          const o = actx.createOscillator();
+          const g = actx.createGain();
+          o.type = type || 'sine';
+          o.frequency.setValueAtTime(freq, t0);
+          if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(40, slideTo), t0 + dur);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(gain || 0.06, t0 + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          o.connect(g);
+          g.connect(actx.destination);
+          o.start(t0);
+          o.stop(t0 + dur + 0.02);
+        } catch (e) {}
+      }
+
+      function toggleMute() {
+        muted = !muted;
+        muteBtn.textContent = muted ? 'SOUND OFF' : 'SOUND ON';
+        if (!muted) ensureAudio();
+      }
+
+      function startGame() {
+        ensureAudio();
+        state = 'playing';
+        document.body.classList.add('butterfly-active');
+        butterflyUi.setAttribute('aria-hidden', 'false');
+        hud.style.pointerEvents = 'auto';
+        startOverlay.classList.add('hidden');
+        hintEl.classList.remove('hide');
+        score = 0;
+        combo = 0;
+        comboTimer = 0;
+        elapsed = 0;
+        butterflies = [];
+        particles = [];
+        floaters = [];
+        call = null;
+        migrationTimer = 0;
+        migrationDone = false;
+        unlockedCount = 1;
+        spawnTimer = 0.7;
+        updateHUD();
+      }
+
+      function enterButterflyGame() {
+        if (document.body.classList.contains('game-active')) return;
+        butterflyActive = true;
+        document.body.classList.add('butterfly-active');
+        document.getElementById('bird-sky').style.display = 'none';
+        butterflyUi.setAttribute('aria-hidden', 'false');
+        hud.style.pointerEvents = 'auto';
+      }
+
+      function exitButterflyGame() {
+        butterflyActive = false;
+        document.body.classList.remove('butterfly-active');
+        document.getElementById('bird-sky').style.display = '';
+        butterflyUi.setAttribute('aria-hidden', 'true');
+        hud.style.pointerEvents = 'none';
+        state = 'title';
+        startOverlay.classList.remove('hidden');
+        hintEl.classList.remove('hide');
+      }
+
+      if (startBtn) {
+        startBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          enterButterflyGame();
+          startGame();
+        });
+      }
+      overlayStartBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (state !== 'playing') startGame();
+      });
+      muteBtn.addEventListener('click', toggleMute);
+      exitBtn.addEventListener('click', exitButterflyGame);
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!butterflyActive || state !== 'playing') return;
+        onPointerDown(e);
+      });
+
+      // Clicking butterflies on the home page activates Butterfly Garden in place
+      document.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        if (butterflyActive) return;
+        if (document.body.classList.contains('game-active')) return;
+        if (e.target.closest('a, button, input, .card, .blog-card')) return;
+        const pt = getCanvasPoint(e);
+        const hit = findButterflyAt(pt.x, pt.y);
+        if (!hit) return;
+        e.preventDefault();
+        enterButterflyGame();
+        startGame();
+      });
+
+      function getCanvasPoint(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: Math.min(Math.max(e.clientX - rect.left, 0), W), y: Math.min(Math.max(e.clientY - rect.top, 0), H) };
+      }
+
+      function findButterflyAt(x, y, pad = 16) {
+        let best = null, bestDist = Infinity;
+        for (const b of butterflies) {
+          if (b.state !== 'fly') continue;
+          const dist = Math.hypot(x - b.x, y - b.y);
+          const r = b.size * 1.9 + pad;
+          if (dist < r && dist < bestDist) { best = b; bestDist = dist; }
+        }
+        return best;
+      }
+
+      function drawWing(b, side, flap, s) {
+        const sp = b.species;
+        ctx.save();
+        ctx.scale(1, side * flap);
+        ctx.fillStyle = sp.colors[0];
+        ctx.beginPath();
+        ctx.ellipse(s * 0.35, s * 0.95, s * 0.8, s * 0.78, -0.18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = sp.colors[1];
+        ctx.beginPath();
+        ctx.ellipse(s * 0.8, s * 0.35, s * 0.7, s * 0.62, 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = sp.accent;
+        ctx.beginPath();
+        ctx.arc(s * 0.55, s * 1.15, s * 0.16, 0, Math.PI * 2);
+        ctx.arc(s * 0.95, s * 0.75, s * 0.13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawButterfly(b) {
+        const s = b.size;
+        ctx.save();
+        ctx.globalAlpha = b.alpha;
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.angle);
+        const flap = 0.3 + 0.7 * Math.max(0, Math.sin(b.phase));
+        drawWing(b, 1, flap, s);
+        drawWing(b, -1, flap, s);
+        ctx.fillStyle = b.species.body;
+        ctx.beginPath();
+        ctx.ellipse(s * 0.45, 0, s * 0.42, s * 0.19, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(s * 0.95, 0, s * 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = b.species.body;
+        ctx.lineWidth = Math.max(1, s * 0.07);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s * 1.05, -s * 0.12);
+        ctx.quadraticCurveTo(s * 1.6, -s * 0.5, s * 1.85, -s * 0.8);
+        ctx.moveTo(s * 1.05, s * 0.12);
+        ctx.quadraticCurveTo(s * 1.6, s * 0.5, s * 1.85, s * 0.8);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawBloom(x, y, size, colors, phase) {
+        ctx.save();
+        ctx.translate(x, y);
+        const petals = 6;
+        for (let i = 0; i < petals; i++) {
+          const a = (i / petals) * Math.PI * 2 + Math.sin(phase * 0.7 + i) * 0.05;
+          ctx.save();
+          ctx.rotate(a);
+          ctx.fillStyle = colors[0];
+          ctx.beginPath();
+          ctx.ellipse(0, -size * 0.75, size * 0.42, size * 0.72, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.fillStyle = colors[1];
+        ctx.beginPath();
+        ctx.arc(0, 0, size * 0.42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        for (let i = 0; i < 4; i++) {
+          const a = i * 1.7 + phase;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * size * 0.16, Math.sin(a) * size * 0.16, size * 0.07, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawFlower(f, t) {
+        const sway = Math.sin(t * 1.4 + f.phase) * 0.05;
+        const dx = Math.sin(t * 1.4 + f.phase) * 3;
+        const stemLen = Math.max(40, f.baseY - f.y);
+        ctx.save();
+        ctx.translate(f.x, f.baseY);
+        ctx.rotate(sway);
+        ctx.strokeStyle = '#4c9a45';
+        ctx.lineWidth = 4;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(dx * 0.6, -stemLen * 0.5, dx, -stemLen);
+        ctx.stroke();
+        ctx.fillStyle = '#5fb457';
+        ctx.beginPath();
+        ctx.ellipse(-stemLen * 0.18, -stemLen * 0.45, 14, 7, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(stemLen * 0.16, -stemLen * 0.62, 13, 6, 0.5, 0, Math.PI * 2);
+        ctx.fill();
+        drawBloom(dx, -stemLen, f.size, f.colors, f.phase);
+        ctx.restore();
+      }
+
+      function drawCloud(c) {
+        ctx.save();
+        ctx.translate(c.cx * W, c.cy * H);
+        ctx.scale(c.s, c.s);
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.beginPath();
+        ctx.arc(0, 0, 34, 0, Math.PI * 2);
+        ctx.arc(30, -12, 26, 0, Math.PI * 2);
+        ctx.arc(64, 0, 30, 0, Math.PI * 2);
+        ctx.arc(32, 10, 28, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawGrass() {
+        ctx.lineWidth = 2;
+        for (const b of grassBlades) {
+          ctx.strokeStyle = b.c;
+          ctx.beginPath();
+          ctx.moveTo(b.x, b.y);
+          ctx.quadraticCurveTo(b.x + b.lean * 0.4, b.y - b.h * 0.6, b.x + b.lean, b.y - b.h);
+          ctx.stroke();
+        }
+      }
+
+      function drawParticles() {
+        for (const p of particles) {
+          const a = Math.max(0, p.life / p.maxLife);
+          if (p.type === 'ring') {
+            ctx.globalAlpha = a * 0.8;
+            ctx.strokeStyle = p.color;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            ctx.globalAlpha = a;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * (0.6 + a * 0.6), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function drawFloaters() {
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (const f of floaters) {
+          const a = Math.min(1, f.life / 0.4);
+          ctx.globalAlpha = a;
+          ctx.font = '800 ' + f.size + 'px ui-rounded, "Segoe UI", system-ui, sans-serif';
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = 'rgba(30,60,70,0.35)';
+          ctx.strokeText(f.text, f.x, f.y);
+          ctx.fillStyle = f.color;
+          ctx.fillText(f.text, f.x, f.y);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        if (butterflyActive) {
+          const sky = ctx.createLinearGradient(0, 0, 0, H);
+          sky.addColorStop(0, '#1e3a5f');
+          sky.addColorStop(0.45, '#5b8fb8');
+          sky.addColorStop(0.75, '#93c5fd');
+          sky.addColorStop(1, '#d8eccf');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, W, H);
+
+          const sunX = W * 0.86;
+          const sunY = H * 0.13;
+          const glow = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, 140);
+          glow.addColorStop(0, 'rgba(255,246,190,0.9)');
+          glow.addColorStop(0.35, 'rgba(255,238,160,0.45)');
+          glow.addColorStop(1, 'rgba(255,238,160,0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(sunX - 160, sunY - 160, 320, 320);
+          ctx.fillStyle = '#fff6c9';
+          ctx.beginPath();
+          ctx.arc(sunX, sunY, 34, 0, Math.PI * 2);
+          ctx.fill();
+
+          for (const c of clouds) drawCloud(c);
+
+          ctx.fillStyle = '#b9dfa6';
+          ctx.beginPath();
+          ctx.ellipse(W * 0.16, H * 0.9, W * 0.66, H * 0.32, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#a8d394';
+          ctx.beginPath();
+          ctx.ellipse(W * 0.92, H * 0.94, W * 0.6, H * 0.28, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+
+          const grass = ctx.createLinearGradient(0, H * 0.7, 0, H);
+          grass.addColorStop(0, '#8ed07d');
+          grass.addColorStop(1, '#57aa5b');
+          ctx.fillStyle = grass;
+          ctx.fillRect(0, H * 0.73, W, H * 0.27);
+
+          drawGrass();
+
+          for (const f of flowers) drawFlower(f, time);
+
+          const vig = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75);
+          vig.addColorStop(0, 'rgba(20,50,40,0)');
+          vig.addColorStop(1, 'rgba(20,50,40,0.18)');
+          ctx.fillStyle = vig;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        for (const b of butterflies) drawButterfly(b);
+        drawParticles();
+        drawFloaters();
+      }
+
+      let last = performance.now();
+
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        update(dt);
+        draw();
+        requestAnimationFrame(frame);
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && state === 'title' && butterflyActive) {
+          e.preventDefault();
+          startGame();
+        }
+        if (e.key === 'm' || e.key === 'M') toggleMute();
+        if (e.code === 'Escape' && butterflyActive) exitButterflyGame();
+      });
+
+      resize();
+      init();
+    })();
+  </script>
 </body>
+
 </html>
